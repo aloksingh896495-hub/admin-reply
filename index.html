@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="theme-color" content="#070912">
+<title>AlokVerse · Command Desk</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#070912;--g1:rgba(255,255,255,.045);--g2:rgba(255,255,255,.08);--ln:rgba(255,255,255,.09);--tx:#eef0ff;--mut:#8b90b8;--vi:#8b5cf6;--cy:#22d3ee;--pk:#f472b6;--gr:#34d399;--am:#fbbf24;--rd:#fb7185;--sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}html,body{height:100%}
+body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--tx);overflow:hidden;font-size:14px;background-image:radial-gradient(900px 500px at 10% -10%,rgba(139,92,246,.22),transparent 60%),radial-gradient(800px 500px at 100% 0,rgba(34,211,238,.14),transparent 60%),radial-gradient(700px 500px at 60% 120%,rgba(244,114,182,.12),transparent 60%);background-attachment:fixed}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}input,textarea{font:inherit;color:var(--tx)}
+h1,h2,h3,h4,.sora{font-family:Sora,Inter,sans-serif}
+.app{display:flex;height:100%}
+nav{width:88px;flex:none;display:flex;flex-direction:column;align-items:center;gap:6px;padding:calc(18px + var(--sat)) 0 16px;border-right:1px solid var(--ln);background:rgba(7,9,18,.6);backdrop-filter:blur(18px)}
+.logo{width:46px;height:46px;border-radius:15px;background:linear-gradient(135deg,var(--vi),var(--cy));display:grid;place-items:center;font-weight:800;font-family:Sora;margin-bottom:16px;box-shadow:0 10px 30px -8px var(--vi)}
+.nv{width:68px;padding:10px 0 8px;border-radius:16px;color:var(--mut);display:flex;flex-direction:column;align-items:center;gap:5px;font-size:10px;font-weight:700;position:relative;transition:.18s}
+.nv svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.nv:hover{color:var(--tx);background:var(--g1)}
+.nv.on{color:#fff;background:linear-gradient(135deg,rgba(139,92,246,.35),rgba(34,211,238,.18));box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+.nb{position:absolute;top:3px;right:9px;min-width:18px;height:18px;border-radius:9px;background:var(--rd);color:#fff;font-size:10px;font-weight:800;display:none;place-items:center;padding:0 5px;box-shadow:0 0 0 3px var(--bg);animation:pop .3s}.nb.show{display:grid}@keyframes pop{from{transform:scale(0)}}
+.sp{flex:1}main{flex:1;min-width:0;position:relative}
+.page{position:absolute;inset:0;display:none;overflow-y:auto;padding:calc(24px + var(--sat)) 28px 50px}.page.on{display:block}#p-inbox.on{display:flex;padding:0;overflow:hidden}
+.ph{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:20px}.ph h1{font-size:26px;letter-spacing:-.6px}.ph p{color:var(--mut);margin-top:4px;font-size:13px}
+.glass{background:var(--g1);border:1px solid var(--ln);border-radius:22px;padding:18px;backdrop-filter:blur(10px)}
+.glass h4{font-size:13px;font-weight:700;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;gap:8px}.glass h4 em{font-style:normal;color:var(--mut);font-weight:500;font-size:11px}
+.grid{display:grid;gap:14px}.g4{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}.g21{grid-template-columns:2fr 1fr}.mb{margin-bottom:14px}
+.kpi{position:relative;overflow:hidden}.kpi span{font-size:11px;color:var(--mut);font-weight:700;text-transform:uppercase;letter-spacing:.6px}.kpi b{display:block;font-family:Sora;font-size:30px;margin:6px 0 2px;letter-spacing:-1px}.kpi i{font-style:normal;font-size:11.5px;color:var(--mut)}
+.kpi svg.sp1{position:absolute;right:10px;bottom:10px;width:90px;height:34px;opacity:.9}.kpi.a b{color:var(--cy)}.kpi.b b{color:var(--gr)}.kpi.c b{color:var(--am)}.kpi.d b{color:var(--rd)}.kpi.e b{color:var(--pk)}.kpi.f b{color:var(--vi)}
+.chc{text-align:left;width:100%;position:relative;overflow:hidden;transition:.2s;border-radius:24px;padding:22px;border:1px solid var(--ln);background:linear-gradient(155deg,rgba(139,92,246,.2),rgba(255,255,255,.03))}.chc.k{background:linear-gradient(155deg,rgba(34,211,238,.17),rgba(255,255,255,.03))}.chc:hover{transform:translateY(-3px);border-color:rgba(255,255,255,.3)}
+.chc .hd{display:flex;gap:14px;align-items:center}.chc .ic{width:56px;height:56px;border-radius:18px;background:rgba(0,0,0,.35);display:grid;place-items:center;font-size:28px}.chc h3{font-size:17px}.chc small{color:var(--mut)}
+.chc .st{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}.chc .st div{background:rgba(0,0,0,.28);border-radius:14px;padding:11px}.chc .st b{display:block;font-family:Sora;font-size:22px}.chc .st span{font-size:10px;color:var(--mut);text-transform:uppercase;letter-spacing:.5px;font-weight:700}.chc .hot b{color:var(--rd)}
+.seg{display:inline-flex;background:rgba(0,0,0,.35);border-radius:13px;padding:3px;border:1px solid var(--ln)}.seg button{padding:7px 14px;border-radius:10px;font-weight:700;font-size:12px;color:var(--mut);display:flex;gap:6px;align-items:center}.seg button.on{background:linear-gradient(135deg,var(--vi),#6d4bdc);color:#fff}
+.seg .c{background:var(--rd);color:#fff;border-radius:8px;font-size:10px;padding:1px 6px;display:none}.seg .c.show{display:inline}
+.btn{padding:9px 16px;border-radius:12px;background:linear-gradient(135deg,var(--vi),var(--cy));color:#fff;font-weight:700;font-size:12.5px}.btn.g{background:var(--g2)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+/* inbox */
+#list{width:380px;flex:none;border-right:1px solid var(--ln);display:flex;flex-direction:column;min-height:0;background:rgba(7,9,18,.55)}
+.lh{padding:calc(20px + var(--sat)) 16px 10px}.lh h2{font-size:20px;margin-bottom:12px}.lh .seg{width:100%;margin-bottom:10px}.lh .seg button{flex:1;justify-content:center}
+.srch{width:100%;padding:11px 14px;border-radius:13px;background:rgba(0,0,0,.35);border:1px solid var(--ln);outline:0;margin-bottom:8px}.srch:focus{border-color:var(--vi)}
+.chips{display:flex;gap:6px}.chips button{padding:5px 12px;border-radius:999px;font-size:11.5px;font-weight:700;background:var(--g1);color:var(--mut);border:1px solid var(--ln)}.chips button.on{background:var(--cy);color:#05202a;border-color:var(--cy)}
+#tl{flex:1;overflow-y:auto;padding:6px 8px 20px}
+.th{display:flex;gap:12px;padding:12px;border-radius:18px;cursor:pointer;align-items:center;transition:.12s}.th:hover{background:var(--g1)}.th.on{background:var(--g2)}
+.th .a{width:46px;height:46px;border-radius:16px;display:grid;place-items:center;font-weight:800;font-size:18px;color:#0b0d1a;flex:none;font-family:Sora}
+.th .m{flex:1;min-width:0}.th .nm{font-weight:700;display:flex;justify-content:space-between;gap:6px}.th .nm em{font-style:normal;font-size:11px;color:var(--mut);font-weight:500}
+.th .pv{font-size:12.5px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}.th.un .pv{color:var(--tx);font-weight:600}
+.ub{min-width:21px;height:21px;border-radius:11px;background:var(--rd);color:#fff;font-size:11px;font-weight:800;display:grid;place-items:center;padding:0 6px;flex:none;animation:pop .3s}.wt{width:9px;height:9px;border-radius:50%;background:var(--am);flex:none}
+.app-tag{font-size:9px;font-weight:800;background:rgba(34,211,238,.18);color:var(--cy);border-radius:6px;padding:1px 5px;margin-left:6px}
+.empty{text-align:center;color:var(--mut);padding:44px 20px}.empty b{font-size:38px;display:block;margin-bottom:6px}
+#conv{flex:1;min-width:0;display:flex;flex-direction:column;position:relative}
+#noconv{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:var(--mut);z-index:1;background:transparent}#noconv b{font-size:56px;display:block;margin-bottom:10px}
+.chd{display:flex;align-items:center;gap:12px;padding:calc(12px + var(--sat)) 16px 12px;border-bottom:1px solid var(--ln);background:rgba(7,9,18,.55);backdrop-filter:blur(14px)}
+.chd .bk{display:none;width:36px;height:36px;border-radius:11px;background:var(--g2);font-size:18px}.chd .a{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;font-weight:800;color:#0b0d1a;font-family:Sora}.chd b{display:block}.chd span{font-size:12px;color:var(--mut)}.chd .tag{margin-left:auto;font-size:11px;font-weight:700;padding:5px 11px;border-radius:10px;background:var(--g2)}
+#banner{display:none;padding:6px;font-size:12px;font-weight:700;text-align:center;background:#78350f;color:#fde68a}#banner[data-state=offline],#banner[data-state=error],#banner[data-state=connecting]{display:block}
+#msgs{flex:1;overflow-y:auto;padding:14px 18px 6px}
+.cv-more{display:block;margin:4px auto 10px;padding:6px 14px;border-radius:9px;background:var(--g2);font-size:12px;font-weight:700;color:var(--cy)}.cv-empty{text-align:center;color:var(--mut);padding:60px 20px}
+.cv-day{text-align:center;margin:14px 0 8px}.cv-day span{background:var(--g2);color:var(--mut);font-size:10.5px;font-weight:700;padding:4px 12px;border-radius:8px}
+.cv-row{margin-bottom:3px}.cv-new .cv-bub{animation:bub .2s}@keyframes bub{from{opacity:0;transform:translateY(6px)}}.cv-line{display:flex}.cv-sent .cv-line{justify-content:flex-end}
+.cv-bub{max-width:min(72%,560px);padding:9px 13px 6px;border-radius:18px;line-height:1.45;word-break:break-word;position:relative}
+.cv-recv .cv-bub{background:var(--g2);border:1px solid var(--ln);border-bottom-left-radius:5px}.cv-sent .cv-bub{background:linear-gradient(135deg,#7c3aed,#0891b2);border-bottom-right-radius:5px}
+.cv-text a{color:var(--cy)}.cv-sent .cv-text a{color:#fff}.cv-meta{display:flex;gap:5px;justify-content:flex-end;font-size:10px;opacity:.65;margin-top:2px}
+.cv-tick{font-weight:800;letter-spacing:-2px}.cv-read{color:#a5f3fc;opacity:1}.cv-wait{letter-spacing:0;font-size:9px}.cv-fail{color:#fda4af;letter-spacing:0}
+.cv-quote{border-left:3px solid var(--cy);background:#0004;border-radius:8px;padding:5px 8px;margin-bottom:5px;font-size:12px;display:flex;flex-direction:column}
+.cv-imgs{display:grid;gap:3px;margin:0 -7px 4px;border-radius:12px;overflow:hidden;position:relative;min-width:200px}.cv-imgs.n1{grid-template-columns:1fr}.cv-imgs.n2,.cv-imgs.n3,.cv-imgs.n4{grid-template-columns:1fr 1fr}
+.cv-imgs img{width:100%;height:140px;object-fit:cover;display:block;cursor:zoom-in}.cv-imgs.n1 img{height:auto;max-height:320px}.cv-more-n{position:absolute;right:8px;bottom:8px;background:#000a;border-radius:7px;padding:2px 8px;font-size:12px;font-style:normal;font-weight:800}
+.cv-prog{position:absolute;inset:0;background:#0008;display:grid;place-items:center}.cv-prog svg{width:52px;height:52px;transform:rotate(-90deg);grid-area:1/1}.cv-prog circle{fill:none;stroke:#fff3;stroke-width:3}.cv-prog .b{stroke:var(--cy);stroke-linecap:round}.cv-prog b{grid-area:1/1;font-size:11px}
+.cv-rx,.cv-emojis,.cv-menu [data-a=reply]{display:none!important}.cv-retry{display:block;margin-top:6px;background:#4c0519;color:#fda4af;border-radius:7px;padding:5px 8px;font-size:11px;font-weight:800}.cv-bub audio{max-width:240px;height:36px}
+.cv-menu{position:fixed;z-index:60;background:#12162b;border:1px solid var(--ln);border-radius:14px;box-shadow:0 20px 50px -10px #000c;padding:6px;min-width:160px}.cv-menu>button{display:block;width:100%;text-align:left;padding:9px 11px;border-radius:9px;font-weight:600}.cv-menu>button:hover{background:var(--g2)}.cv-menu .danger{color:var(--rd)}
+.cv-lightbox{position:fixed;inset:0;background:#000e;z-index:99;display:grid;place-items:center}.cv-lightbox img{max-width:94vw;max-height:88vh;border-radius:8px}.cv-lightbox button{position:absolute;top:16px;right:16px;color:#fff;font-size:22px;width:40px;height:40px;border-radius:50%;background:#fff2}.cv-lightbox i{position:absolute;top:50%;color:#fff;font-size:44px;font-style:normal;padding:10px;cursor:pointer}.cv-lightbox .p{left:6px}.cv-lightbox .n{right:6px}
+#typing{display:none}#pill{position:absolute;left:50%;bottom:150px;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:var(--cy);color:#05202a;font-weight:800;font-size:12px;padding:7px 14px;border-radius:999px;transition:.2s;z-index:3}#pill.show{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+#quick{display:flex;gap:6px;padding:8px 16px 0;overflow-x:auto;scrollbar-width:none}#quick button{flex:none;padding:6px 12px;border-radius:999px;background:var(--g1);border:1px solid var(--ln);font-size:12px;font-weight:600;color:var(--mut)}#quick button:hover{color:var(--cy);border-color:var(--cy)}
+#replybar{display:none!important}#preview{display:none;gap:8px;padding:8px 16px 0;overflow-x:auto}#preview.show{display:flex}#preview div{position:relative;flex:none}#preview img{width:60px;height:60px;object-fit:cover;border-radius:10px}#preview button{position:absolute;top:-6px;right:-6px;width:19px;height:19px;border-radius:50%;background:var(--rd);font-size:10px}
+.comp{display:flex;align-items:flex-end;gap:8px;padding:10px 16px calc(12px + var(--sab))}.comp .bx{flex:1;display:flex;align-items:flex-end;background:var(--g1);border:1px solid var(--ln);border-radius:18px;padding:3px 5px}.comp .bx:focus-within{border-color:var(--vi)}
+.comp textarea{flex:1;border:0;outline:0;resize:none;background:none;padding:9px 8px;max-height:120px;line-height:1.35}.comp .att{width:36px;height:36px;font-size:18px;color:var(--mut)}
+#send{width:46px;height:46px;border-radius:16px;background:var(--g2);color:var(--mut);display:grid;place-items:center;transition:.15s;flex:none}#send.ready{background:linear-gradient(135deg,var(--vi),var(--cy));color:#fff}#send svg{width:19px;height:19px;fill:currentColor}
+/* charts */
+svg.ch{width:100%;height:auto;display:block;overflow:visible}svg.ch text{fill:var(--mut);font-size:10px;font-family:Inter}.axis{stroke:var(--ln)}
+.lg{display:flex;gap:14px;flex-wrap:wrap;font-size:11.5px;color:var(--mut);margin-top:10px}.lg i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:6px}.lg b{color:var(--tx)}
+.dn{display:flex;align-items:center;gap:18px;flex-wrap:wrap}.dn svg{width:150px;flex:none}.dn .lg{flex-direction:column;margin:0;gap:9px;flex:1;min-width:120px}
+.heat{display:grid;grid-template-columns:28px repeat(24,1fr);gap:3px;font-size:9px;color:var(--mut)}.heat .cell{aspect-ratio:1;border-radius:4px;background:var(--cy);min-height:9px}.heat .d{display:flex;align-items:center}.heat .h{text-align:center}
+.rk{display:flex;align-items:center;gap:10px;margin-bottom:11px}.rk .n{width:24px;height:24px;border-radius:8px;background:var(--g2);display:grid;place-items:center;font-size:11px;font-weight:800;color:var(--cy)}.rk .t{flex:1;min-width:0}.rk .t b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600;font-size:13px}.rk .bar{height:6px;border-radius:3px;background:var(--g2);margin-top:4px}.rk .bar i{display:block;height:100%;border-radius:3px;background:linear-gradient(90deg,var(--vi),var(--cy))}.rk em{font-style:normal;color:var(--mut);font-size:12px;font-family:Sora}
+.flow{overflow-x:auto}.flow svg{min-width:640px}
+table.t{width:100%;border-collapse:collapse;font-size:12.5px}table.t th{text-align:left;color:var(--mut);font-weight:600;font-size:11px;padding:8px 6px;border-bottom:1px solid var(--ln)}table.t td{padding:10px 6px;border-bottom:1px solid var(--ln)}.pill{padding:2px 9px;border-radius:999px;font-size:10.5px;font-weight:700;background:var(--g2)}.pill.on{background:rgba(52,211,153,.18);color:var(--gr)}
+.set{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:15px 0;border-bottom:1px solid var(--ln)}.set:last-child{border:0}.set b{display:block}.set span{font-size:12px;color:var(--mut)}
+.tg{width:46px;height:26px;border-radius:13px;background:var(--g2);position:relative;flex:none;transition:.2s}.tg:after{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:.2s}.tg.on{background:var(--vi)}.tg.on:after{left:23px}
+.pin{padding:9px 12px;border-radius:10px;background:rgba(0,0,0,.35);border:1px solid var(--ln);width:110px;outline:0}
+#lock{position:fixed;inset:0;background:var(--bg);z-index:200;display:none;place-items:center;text-align:center}#lock.show{display:grid}#lock input{padding:14px;border-radius:14px;background:var(--g1);border:1px solid var(--ln);text-align:center;font-size:22px;letter-spacing:8px;width:200px;outline:0;margin:14px 0 10px;display:block}
+#boot{position:fixed;inset:0;background:var(--bg);z-index:150;display:grid;place-items:center;transition:opacity .3s}#boot.hide{opacity:0;pointer-events:none}#boot i{width:36px;height:36px;border:4px solid var(--g2);border-top-color:var(--cy);border-radius:50%;animation:sp .8s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
+#demoTag{position:fixed;bottom:8px;right:10px;background:var(--cy);color:#05202a;font-size:10px;font-weight:800;padding:3px 10px;border-radius:999px;z-index:90;display:none}
+@media(max-width:900px){
+ .app{flex-direction:column-reverse}nav{width:100%;flex-direction:row;justify-content:space-around;padding:6px 4px calc(6px + var(--sab));border-right:0;border-top:1px solid var(--ln)}.logo,.sp{display:none}.nv{width:auto;flex:1;padding:6px 0}.nb{right:calc(50% - 22px)}
+ .page{padding:calc(16px + var(--sat)) 14px 24px}.g2,.g3,.g21{grid-template-columns:1fr}.ph h1{font-size:22px}
+ #p-inbox #list{width:100%;border:0}#p-inbox #conv{position:absolute;inset:0;transform:translateX(100%);transition:transform .25s;z-index:5;background:var(--bg)}#p-inbox.open #conv{transform:none}.chd .bk{display:block}#noconv{display:none}.cv-bub{max-width:86%}#pill{bottom:140px}
+}
+
+/* ═════ chat pane = same purple design as the student app ═════ */
+#conv{background:linear-gradient(180deg,#5b4bd6,#4a3bc4)}#noconv{background:linear-gradient(180deg,#5b4bd6,#4a3bc4);color:rgba(255,255,255,.85)}
+#conv .chd{background:transparent;border:0;backdrop-filter:none;color:#fff}#conv .chd span{color:rgba(255,255,255,.75)}#conv .chd .tag{background:rgba(255,255,255,.18);color:#fff}#conv .chd .bk{background:rgba(255,255,255,.18);color:#fff}#conv .chd .a{background:#fff!important;color:#5b4bd6;border:2px solid rgba(255,255,255,.7)}
+#msgs{background:transparent}.cv-day span{background:rgba(255,255,255,.16);color:#fff}.cv-more{background:rgba(255,255,255,.18);color:#fff}.cv-empty{color:rgba(255,255,255,.85)}
+.cv-recv .cv-bub{background:rgba(255,255,255,.2);border:0;color:#fff;border-radius:18px 18px 18px 6px;backdrop-filter:blur(6px)}
+.cv-sent .cv-bub{background:#fff;color:#43359f;border-radius:18px 18px 6px 18px;box-shadow:0 8px 20px -10px rgba(0,0,0,.4)}
+.cv-recv .cv-text a{color:#fff}.cv-sent .cv-text a{color:#5b4bd6}.cv-recv .cv-meta{color:rgba(255,255,255,.75);opacity:1}.cv-sent .cv-meta{color:#8b82cf;opacity:1}
+.cv-sent .cv-tick{color:#8b82cf}.cv-sent .cv-read{color:#5b4bd6}.cv-sent .cv-quote{background:#ece9fb;color:#1f1b4d}.cv-sent .cv-quote b{color:#5b4bd6}
+#quick button{background:rgba(255,255,255,.16);border:0;color:#fff}#quick button:hover{background:rgba(255,255,255,.28);color:#fff}
+.comp{background:transparent}.comp .bx{background:#fff;border:0;box-shadow:0 10px 30px -12px rgba(0,0,0,.45);border-radius:26px}.comp .bx:focus-within{border:0}.comp textarea{color:#1f1b4d;caret-color:#5b4bd6}.comp textarea::placeholder{color:#a7a3cf}.comp .att{color:#5b4bd6}
+#send,#send.ready{background:#fff;color:#5b4bd6;box-shadow:0 10px 24px -8px rgba(0,0,0,.45);border-radius:50%}#pill{background:#fff;color:#5b4bd6}
+</style>
+</head>
+<body>
+<div id="boot"><i></i></div><div id="demoTag">DESIGN PREVIEW · demo data</div>
+<div id="lock"><div><div style="font-size:44px">🔐</div><h1 style="margin-top:8px">Command Desk locked</h1><input id="lockIn" type="password" inputmode="numeric" maxlength="8" placeholder="••••"><button class="btn" id="lockGo">Unlock</button><div style="margin-top:18px"><button id="lockReset" style="color:var(--mut);text-decoration:underline;font-size:12.5px">Forgot PIN? Remove the lock</button></div></div></div>
+<div class="app">
+<nav>
+ <div class="logo">AV</div>
+ <button class="nv on" data-p="overview"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></svg>Home</button>
+ <button class="nv" data-p="inbox"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>Inbox<span class="nb" id="nb-inbox">0</span></button>
+ <button class="nv" data-p="analytics"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Analytics</button>
+ <button class="nv" data-p="app"><svg viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg>App</button>
+ <div class="sp"></div>
+ <button class="nv" data-p="settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg>Settings</button>
+</nav>
+<main>
+ <section class="page on" id="p-overview">
+  <div class="ph"><div><h1>Command Desk</h1><p id="ovSub">Live overview of every student conversation</p></div><div class="seg" id="ovRange"><button data-d="7">7d</button><button data-d="14" class="on">14d</button><button data-d="30">30d</button></div></div>
+  <div class="grid g3 mb">
+   <button class="chc" data-ch="developer"><div class="hd"><div class="ic">👨‍💻</div><div><h3>Developer · Alok Singh</h3><small>Support &amp; doubts line</small></div></div><div class="st"><div class="hot"><b id="o-un-developer">0</b><span>Unread</span></div><div><b id="o-wa-developer">0</b><span>Waiting</span></div><div><b id="o-th-developer">0</b><span>Students</span></div></div></button>
+   <button class="chc k" data-ch="khufia"><div class="hd"><div class="ic">🕵️</div><div><h3>Khufia Agent</h3><small>Secret agent line</small></div></div><div class="st"><div class="hot"><b id="o-un-khufia">0</b><span>Unread</span></div><div><b id="o-wa-khufia">0</b><span>Waiting</span></div><div><b id="o-th-khufia">0</b><span>Students</span></div></div></button>
+   <div class="glass"><h4>Reply performance <em>last <span class="rd">14</span> days</em></h4><div id="ovGauge"></div></div>
+  </div>
+  <div class="grid g4 mb" id="ovKpis"></div>
+  <div class="grid g21 mb"><div class="glass"><h4>Message flow <em>students vs you · per day</em></h4><div id="ovArea"></div></div><div class="glass"><h4>Needs your reply <em>oldest first</em></h4><div id="ovWait"></div></div></div>
+ </section>
+ <section class="page" id="p-inbox">
+  <aside id="list"><div class="lh"><h2>Inbox</h2>
+   <div class="seg" id="chSeg"><button data-ch="developer" class="on">👨‍💻 Developer <span class="c" id="c-developer">0</span></button><button data-ch="khufia">🕵️ Khufia <span class="c" id="c-khufia">0</span></button></div>
+   <input class="srch" id="q" placeholder="Search student name…"><div class="chips" id="flt"><button data-f="all" class="on">All</button><button data-f="unread">Unread</button><button data-f="wait">Waiting reply</button></div></div><div id="tl"></div></aside>
+  <div id="conv"><div id="noconv"><div><b>💬</b>Select a student to reply</div></div>
+   <div class="chd"><button class="bk" id="bk">‹</button><div class="a" id="cAv">A</div><div><b id="cName">—</b><span id="cMail">—</span></div><span class="tag" id="cTag">Developer</span></div>
+   <div id="banner"></div><div id="msgs"></div><button id="pill">↓ Latest</button><div id="typing"></div><div id="quick"></div><div id="replybar"></div><div id="preview"></div>
+   <div class="comp"><div class="bx"><button class="att" id="att">📎</button><textarea id="inp" rows="1" placeholder="Write a reply…"></textarea></div><button id="send"><svg viewBox="0 0 24 24"><path d="M2 21 23 12 2 3v7l15 2-15 2z"/></svg></button><input type="file" id="file" accept="image/*" multiple hidden></div></div>
+ </section>
+ <section class="page" id="p-analytics">
+  <div class="ph"><div><h1>Analytics</h1><p id="anSub">—</p></div><div class="row"><div class="seg" id="anDays"><button data-d="7">7d</button><button data-d="14" class="on">14d</button><button data-d="30">30d</button></div><div class="seg" id="anCh"><button data-c="all" class="on">All</button><button data-c="developer">Developer</button><button data-c="khufia">Khufia</button></div></div></div>
+  <div id="anBody"></div>
+ </section>
+ <section class="page" id="p-app">
+  <div class="ph"><div><h1>Chat App tracking</h1><p>Installs, active users, devices and messages coming from your new standalone chat app</p></div><button class="btn g" id="appRf">↻ Refresh</button></div>
+  <div id="appBody"><div class="empty"><b>📱</b>Loading…</div></div>
+ </section>
+ <section class="page" id="p-settings">
+  <div class="ph"><div><h1>Settings</h1><p>Alerts, security and data usage</p></div></div>
+  <div class="glass">
+   <div class="set"><div><b>Sound on new message</b><span>Short beep when a student writes</span></div><button class="tg" id="tgSound"></button></div>
+   <div class="set"><div><b>Browser notifications</b><span id="ntSt">Alert even when this tab is in the background</span></div><button class="btn" id="ntBtn">Enable</button></div>
+   <div class="set"><div><b>PIN lock</b><span>Ask for a PIN when the desk opens (empty = off)</span></div><div class="row"><input class="pin" id="pinIn" type="password" inputmode="numeric" maxlength="8" placeholder="PIN"><button class="btn g" id="pinSave">Save</button></div></div>
+   <div class="set"><div><b>Data window</b><span id="winSt">—</span></div></div>
+   <div class="set"><div><b>Connection</b><span id="conSt">—</span></div></div>
+  </div>
+ </section>
+</main></div>
+<script>
+/* ═══════════════════════════════════════════════════════════════════════
+   ALOKVERSE CHAT CORE  — shared by student-chat.html and admin-chat.html
+   • Same Firebase project + same `supportChats` collection (old history keeps working)
+   • NEW small collection `chatThreads` (1 doc per student+channel) → unread dots,
+     inbox list and typing come from here, so nobody downloads every message again.
+   • Offline-first writes (messages are queued and sent when the net returns)
+   • Keyed DOM updates → bubbles never re-render / blink when "read" changes
+   • Add ?demo=1 to either page to preview the design with fake data
+   ═══════════════════════════════════════════════════════════════════════ */
+(function () {
+'use strict';
+
+const CFG = {
+  apiKey: "AIzaSyBVM7HiRU6_PmDgqdq_a3dKJK8O_pn5mJc", authDomain: "my-website-10ff5.firebaseapp.com",
+  projectId: "my-website-10ff5", storageBucket: "my-website-10ff5.firebasestorage.app",
+  messagingSenderId: "171856805889", appId: "1:171856805889:web:55745bd31387bbaec64000"
+};
+const IMGBB_KEY = '6754d0321222e9f58c723a5081ecfc1f';
+const V = '10.7.1';
+const CHANNELS = {
+  developer: { id: 'developer', name: 'Alok Singh', role: 'Developer & Support', emoji: '👨‍💻' },
+  khufia:    { id: 'khufia',    name: 'Khufia Agent', role: 'Secret Agent Line', emoji: '🕵️' }
+};
+const tid = (u, c) => u + '__' + c;
+const esc = s => (s == null ? '' : String(s)).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const linkify = s => esc(s).replace(/(https?:\/\/[^\s<]+)/g, u => `<a href="${u}" target="_blank" rel="noopener">${u}</a>`).replace(/\n/g, '<br>');
+const uid8 = () => Math.random().toString(36).slice(2, 10);
+const fmtTime = iso => { if (!iso) return ''; const d = new Date(iso); return isNaN(d) ? '' : d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }); };
+function fmtDay(iso) {
+  const d = new Date(iso); if (isNaN(d)) return '';
+  const t = new Date(), y = new Date(Date.now() - 864e5);
+  if (d.toDateString() === t.toDateString()) return 'Today';
+  if (d.toDateString() === y.toDateString()) return 'Yesterday';
+  return d.toLocaleDateString([], { day: 'numeric', month: 'short', year: d.getFullYear() === t.getFullYear() ? undefined : 'numeric' });
+}
+function fmtAgo(iso) {
+  if (!iso) return ''; const s = (Date.now() - new Date(iso)) / 1000;
+  if (s < 60) return 'now'; if (s < 3600) return Math.floor(s / 60) + 'm';
+  const d = new Date(iso); if (s < 86400 && d.toDateString() === new Date().toDateString()) return fmtTime(iso);
+  if (s < 172800) return 'Yesterday'; return d.toLocaleDateString([], { day: 'numeric', month: 'short' });
+}
+function fmtDur(ms) { if (ms == null || isNaN(ms)) return '—'; const m = ms / 60000; if (m < 1) return '<1 min'; if (m < 60) return Math.round(m) + ' min'; const h = m / 60; return h < 24 ? h.toFixed(1) + ' h' : (h / 24).toFixed(1) + ' d'; }
+
+/* ───────────────────────── ANALYTICS (pure function) ───────────────────────── */
+function computeAnalytics(msgs, threads, days) {
+  const since = Date.now() - days * 864e5;
+  const m = msgs.filter(x => x.timestamp && new Date(x.timestamp).getTime() >= since);
+  const out = { days, total: m.length, user: 0, admin: 0, images: 0, voice: 0, replies: 0,
+    byChannel: { developer: { total: 0, user: 0, admin: 0, students: new Set() }, khufia: { total: 0, user: 0, admin: 0, students: new Set() } },
+    perDay: [], hourly: new Array(24).fill(0), heat: Array.from({ length: 7 }, () => new Array(24).fill(0)),
+    top: [], students: new Set(), responseTimes: [], readRate: 0, readN: 0, readD: 0, unanswered: 0, openThreads: 0 };
+  const dayKey = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  const dayMap = {};
+  for (let i = days - 1; i >= 0; i--) { const d = new Date(Date.now() - i * 864e5); dayMap[dayKey(d)] = { label: d.toLocaleDateString([], { day: 'numeric', month: 'short' }), user: 0, admin: 0 }; }
+  const per = {}, byThread = {};
+  m.forEach(x => {
+    const d = new Date(x.timestamp), isU = x.sender === 'user', ch = x.channel === 'khufia' ? 'khufia' : 'developer';
+    isU ? out.user++ : out.admin++;
+    if ((x.images && x.images.length) || x.imageUrl) out.images++;
+    if (x.voiceUrl) out.voice++;
+    if (x.replyTo) out.replies++;
+    const c = out.byChannel[ch]; c.total++; isU ? c.user++ : c.admin++; c.students.add(x.userId);
+    out.students.add(x.userId);
+    const k = dayKey(d); if (dayMap[k]) isU ? dayMap[k].user++ : dayMap[k].admin++;
+    out.hourly[d.getHours()]++; out.heat[d.getDay()][d.getHours()]++;
+    (per[x.userId] = per[x.userId] || { userId: x.userId, name: x.userName || x.userId, n: 0, last: '' }).n++;
+    if (x.timestamp > per[x.userId].last) per[x.userId].last = x.timestamp;
+    if (!isU) { out.readD += 0; } else { out.readD++; if (x.read) out.readN++; }
+    (byThread[tid(x.userId, ch)] = byThread[tid(x.userId, ch)] || []).push(x);
+  });
+  Object.values(byThread).forEach(arr => {
+    arr.sort((a, b) => a.timestamp < b.timestamp ? -1 : 1);
+    let waiting = null;
+    arr.forEach(x => {
+      if (x.sender === 'user') { if (waiting == null) waiting = new Date(x.timestamp).getTime(); }
+      else if (waiting != null) { out.responseTimes.push(new Date(x.timestamp).getTime() - waiting); waiting = null; }
+    });
+  });
+  out.perDay = Object.values(dayMap);
+  out.top = Object.values(per).sort((a, b) => b.n - a.n).slice(0, 8);
+  const rt = out.responseTimes.slice().sort((a, b) => a - b);
+  out.avgResp = rt.length ? rt.reduce((a, b) => a + b, 0) / rt.length : null;
+  out.medResp = rt.length ? rt[Math.floor(rt.length / 2)] : null;
+  out.fastPct = rt.length ? Math.round(rt.filter(x => x <= 3600e3).length / rt.length * 100) : null;
+  out.readRate = out.readD ? Math.round(out.readN / out.readD * 100) : null;
+  out.peakHour = out.hourly.indexOf(Math.max(...out.hourly));
+  out.studentsN = out.students.size;
+  (threads || []).forEach(t => { out.openThreads++; if (t.lastSender === 'user') out.unanswered++; });
+  return out;
+}
+
+/* ───────────────────────── FIREBASE BACKEND ───────────────────────── */
+const FB = {
+  name: 'firebase',
+  async init() {
+    const [a, f] = await Promise.all([
+      import(`https://www.gstatic.com/firebasejs/${V}/firebase-app.js`),
+      import(`https://www.gstatic.com/firebasejs/${V}/firebase-firestore.js`)]);
+    const app = a.initializeApp(CFG); let db;
+    try { db = f.initializeFirestore(app, { localCache: f.persistentLocalCache({ tabManager: f.persistentMultipleTabManager() }) }); }
+    catch (e) { db = f.getFirestore(app); }
+    this.f = f; this.db = db;
+  },
+  /* uid given → that student's threads; no uid → all threads (admin) */
+  watchThreads(uid, cb) {
+    const { collection, query, where, orderBy, limit, onSnapshot } = this.f;
+    const col = collection(this.db, 'chatThreads');
+    const q = uid ? query(col, where('userId', '==', uid)) : query(col, orderBy('lastAt', 'desc'), limit(300));
+    return onSnapshot(q, s => cb(s.docs.map(d => ({ id: d.id, ...d.data() }))), e => { console.error('threads', e); cb(null, e); });
+  },
+  watchMessages(uid, ch, n, cb) {
+    const { collection, query, where, orderBy, limit, onSnapshot } = this.f;
+    const base = [collection(this.db, 'supportChats'), where('userId', '==', uid), where('channel', '==', ch)];
+    let unsub = null, dead = false, ordered = true;
+    const start = (ord) => {
+      ordered = ord;
+      const q = ord ? query(...base, orderBy('timestamp', 'desc'), limit(n)) : query(...base, limit(300));
+      unsub = onSnapshot(q, { includeMetadataChanges: true },
+        s => cb(s.docs.map(d => ({ id: d.id, ...d.data(), _pending: d.metadata.hasPendingWrites })), null, ordered),
+        err => { if (ord && !dead) { console.warn('[chat] composite index missing → client-side sort fallback.', err.message); start(false); } else cb(null, err); });
+    };
+    start(true);
+    return () => { dead = true; unsub && unsub(); };
+  },
+  async loadOlder(uid, ch, before, n) {
+    const { collection, query, where, orderBy, limit, getDocs } = this.f;
+    const s = await getDocs(query(collection(this.db, 'supportChats'), where('userId', '==', uid), where('channel', '==', ch),
+      where('timestamp', '<', before), orderBy('timestamp', 'desc'), limit(n)));
+    return s.docs.map(d => ({ id: d.id, ...d.data() }));
+  },
+  newId() { return this.f.doc(this.f.collection(this.db, 'supportChats')).id; },
+  /* one atomic batch: message + thread summary. Queued offline, idempotent on retry (same id). */
+  send(m) {
+    const { doc, writeBatch, increment } = this.f;
+    const b = writeBatch(this.db);
+    const ts = new Date().toISOString(), isU = m.sender === 'user';
+    b.set(doc(this.db, 'supportChats', m.id), {
+      userId: m.userId, userName: m.userName, userEmail: m.userEmail || m.userId, sender: m.sender, channel: m.channel,
+      text: m.text || '', images: m.images || [], imageUrl: (m.images || [])[0] || '', replyTo: m.replyTo || null,
+      timestamp: ts, read: false, cid: m.cid || m.id });
+    const preview = m.text ? m.text.slice(0, 80) : (m.images && m.images.length ? '📷 Photo' : '');
+    b.set(doc(this.db, 'chatThreads', tid(m.userId, m.channel)), {
+      userId: m.userId, userName: m.userName, userEmail: m.userEmail || m.userId, channel: m.channel,
+      lastText: preview, lastSender: m.sender, lastAt: ts, msgCount: increment(1),
+      [isU ? 'unreadAdmin' : 'unreadUser']: increment(1), typing: { [isU ? 'user' : 'admin']: 0 }
+    }, { merge: true });
+    return b.commit();
+  },
+  markRead(uid, ch, viewer, ids, hadUnread) {
+    if (!ids.length && !hadUnread) return Promise.resolve();
+    const { doc, writeBatch } = this.f; const b = writeBatch(this.db);
+    ids.slice(0, 400).forEach(id => b.update(doc(this.db, 'supportChats', id), { read: true, readAt: Date.now() }));
+    b.set(doc(this.db, 'chatThreads', tid(uid, ch)), { [viewer === 'admin' ? 'unreadAdmin' : 'unreadUser']: 0 }, { merge: true });
+    return b.commit();
+  },
+  react(id, who, emoji) { const { doc, updateDoc, deleteField } = this.f; return updateDoc(doc(this.db, 'supportChats', id), { ['reactions.' + who]: emoji || deleteField() }); },
+  remove(id) { return this.f.deleteDoc(this.f.doc(this.db, 'supportChats', id)); },
+  typing(uid, ch, viewer, on) { const { doc, setDoc } = this.f; return setDoc(doc(this.db, 'chatThreads', tid(uid, ch)), { typing: { [viewer]: on ? Date.now() : 0 } }, { merge: true }).catch(() => {}); },
+  async analyticsRaw(days) {
+    const { collection, query, where, getDocs } = this.f;
+    const since = new Date(Date.now() - days * 864e5).toISOString();
+    const s = await getDocs(query(collection(this.db, 'supportChats'), where('timestamp', '>=', since)));
+    return s.docs.map(d => { const x = d.data(); return { userId: x.userId, userName: x.userName, sender: x.sender, channel: x.channel, timestamp: x.timestamp, read: !!x.read, images: x.images && x.images.length ? [1] : [], imageUrl: x.imageUrl, voiceUrl: x.voiceUrl, replyTo: x.replyTo ? 1 : 0 }; });
+  },
+  /* ONE-TIME: builds chatThreads from your old supportChats history. Old messages count as read (kills phantom dots). */
+  async backfill(progress) {
+    const { collection, getDocs, doc, writeBatch } = this.f;
+    const s = await getDocs(collection(this.db, 'supportChats')); const T = {};
+    s.forEach(d => { const x = d.data(); if (!x.userId) return; const ch = x.channel === 'khufia' ? 'khufia' : 'developer', k = tid(x.userId, ch);
+      const t = T[k] = T[k] || { userId: x.userId, userName: x.userName || 'Student', userEmail: x.userEmail || x.userId, channel: ch, lastAt: '', lastText: '', lastSender: 'user', msgCount: 0, unreadAdmin: 0, unreadUser: 0 };
+      t.msgCount++; if (x.sender === 'user' && x.userName) t.userName = x.userName;
+      if ((x.timestamp || '') >= t.lastAt) { t.lastAt = x.timestamp || ''; t.lastSender = x.sender; t.lastText = x.text ? x.text.slice(0, 80) : (x.voiceUrl ? '🎤 Voice' : '📷 Photo'); } });
+    const keys = Object.keys(T); let n = 0;
+    for (let i = 0; i < keys.length; i += 400) { const b = writeBatch(this.db); keys.slice(i, i + 400).forEach(k => b.set(doc(this.db, 'chatThreads', k), T[k], { merge: true })); await b.commit(); n += Math.min(400, keys.length - i); progress && progress(n, keys.length); }
+    return keys.length;
+  }
+};
+
+/* ───────────────────────── DEMO BACKEND (design preview) ───────────────────────── */
+const DEMO = (() => {
+  const names = ['Aarav Sharma', 'Priya Verma', 'Rohit Singh', 'Ananya Gupta', 'Karan Mehta', 'Sneha Patel', 'Vikram Yadav', 'Neha Joshi'];
+  const lines = ['Sir, notes for chapter 4 are not opening', 'Thank you so much, it worked! 🙏', 'Can you add physics PYQs?', 'App is slow on my phone', 'How do I download the PDF offline?', 'Payment done but premium not active', 'Please add more mock tests', 'Great app 🔥'];
+  const replies = ['Sure, I will check and fix it today.', 'Please share a screenshot if you can 📷', 'Done! Refresh the app once and try again.', 'Thanks for the feedback, noted ✅'];
+  const msgs = [], threads = {}, L = { t: new Set(), m: new Set() }; let seq = 1;
+  const iso = ms => new Date(ms).toISOString();
+  function addMsg(u, n, ch, sender, text, ts, read) { msgs.push({ id: 'd' + seq++, userId: u, userName: n, userEmail: u, sender, channel: ch, text, images: [], timestamp: iso(ts), read: !!read });
+    const k = tid(u, ch), t = threads[k] = threads[k] || { id: k, userId: u, userName: n, userEmail: u, channel: ch, msgCount: 0, unreadAdmin: 0, unreadUser: 0, typing: {} };
+    t.msgCount++; t.lastAt = iso(ts); t.lastSender = sender; t.lastText = text.slice(0, 80); }
+  names.forEach((n, i) => { const u = n.split(' ')[0].toLowerCase() + '@demo.in';
+    for (let d = 13; d >= 0; d--) if ((i + d) % 3 !== 0) { const base = Date.now() - d * 864e5 - (i * 37 % 12) * 36e5; const ch = (i + d) % 4 === 0 ? 'khufia' : 'developer';
+      addMsg(u, n, ch, 'user', lines[(i + d) % lines.length], base, true); addMsg(u, n, ch, 'admin', replies[(i * d) % replies.length], base + (5 + (i * 7 + d * 3) % 55) * 6e4, true); } });
+  ['aarav@demo.in', 'rohit@demo.in', 'neha@demo.in'].forEach((u, i) => { const n = names.find(x => x.toLowerCase().startsWith(u.split('@')[0])); addMsg(u, n, 'developer', 'user', lines[i + 2], Date.now() - (i + 1) * 6e5, false); threads[tid(u, 'developer')].unreadAdmin = i + 1; });
+  addMsg('demo@student', 'You (Demo)', 'developer', 'user', 'Hello sir, I need help with notes', Date.now() - 36e5, true);
+  addMsg('demo@student', 'You (Demo)', 'developer', 'admin', 'Hi! Tell me which subject 😊', Date.now() - 35e5, false); threads[tid('demo@student', 'developer')].unreadUser = 1;
+  const emit = () => { L.t.forEach(f => f()); L.m.forEach(f => f()); };
+  return {
+    name: 'demo', async init() {},
+    watchThreads(uid, cb) { const f = () => cb(Object.values(threads).filter(t => !uid || t.userId === uid).sort((a, b) => a.lastAt < b.lastAt ? 1 : -1).map(t => ({ ...t }))); L.t.add(f); setTimeout(f, 250); return () => L.t.delete(f); },
+    watchMessages(uid, ch, n, cb) { const f = () => cb(msgs.filter(m => m.userId === uid && m.channel === ch).slice(-n).map(m => ({ ...m, _pending: false })), null, true); L.m.add(f); setTimeout(f, 250); return () => L.m.delete(f); },
+    async loadOlder() { return []; }, newId: () => 'd' + seq++,
+    send(m) { return new Promise(res => { setTimeout(() => { const isU = m.sender === 'user'; addMsg(m.userId, m.userName, m.channel, m.sender, m.text || '📷 Photo', Date.now(), false); msgs[msgs.length - 1].images = m.images || []; msgs[msgs.length - 1].replyTo = m.replyTo || null;
+        const t = threads[tid(m.userId, m.channel)]; t[isU ? 'unreadAdmin' : 'unreadUser']++; emit(); res();
+        if (isU && m.userId === 'demo@student') { setTimeout(() => { t.typing = { admin: Date.now() }; emit(); }, 1200); setTimeout(() => { t.typing = {}; addMsg(m.userId, m.userName, m.channel, 'admin', replies[Math.floor(Math.random() * replies.length)], Date.now(), false); t.unreadUser++; emit(); }, 3600); } }, 350); }); },
+    markRead(uid, ch, viewer, ids) { msgs.forEach(m => { if (ids.includes(m.id)) m.read = true; }); threads[tid(uid, ch)] && (threads[tid(uid, ch)][viewer === 'admin' ? 'unreadAdmin' : 'unreadUser'] = 0); setTimeout(emit, 50); return Promise.resolve(); },
+    react(id, who, e) { const m = msgs.find(x => x.id === id); if (m) { m.reactions = m.reactions || {}; e ? m.reactions[who] = e : delete m.reactions[who]; emit(); } return Promise.resolve(); },
+    remove(id) { const i = msgs.findIndex(x => x.id === id); if (i > -1) msgs.splice(i, 1); emit(); return Promise.resolve(); },
+    typing(uid, ch, viewer, on) { const t = threads[tid(uid, ch)]; if (t) { t.typing = { ...(t.typing || {}), [viewer]: on ? Date.now() : 0 }; emit(); } return Promise.resolve(); },
+    async analyticsRaw() { return msgs.map(m => ({ ...m })); },
+    async backfill(p) { p && p(1, 1); return 1; }
+  };
+})();
+
+/* ───────────────────────── CORE API ───────────────────────── */
+const Core = {
+  CHANNELS, esc, linkify, fmtTime, fmtDay, fmtAgo, fmtDur, tid, computeAnalytics,
+  be: null, demo: false,
+  async init() {
+    const wantDemo = /[?&]demo=1/.test(location.search);
+    if (!wantDemo) { try { await Promise.race([FB.init(), new Promise((_, r) => setTimeout(() => r(new Error('Firebase load timeout')), 12000))]); this.be = FB; return this; } catch (e) { console.warn('[chat] Firebase unavailable →', e.message); this.fallbackReason = e.message; } }
+    this.be = DEMO; this.demo = true; return this;
+  },
+  /* identity of the student (reads the same localStorage session as your website) */
+  student() {
+    let s = {}; try { s = JSON.parse(localStorage.getItem('kolaSession') || '{}'); } catch (e) {}
+    if (this.demo) return { id: 'demo@student', name: 'You (Demo)', email: 'demo@student' };
+    let id = s.email; if (!id) { id = localStorage.getItem('kolaAnonId'); if (!id) { id = 'anon_' + uid8(); localStorage.setItem('kolaAnonId', id); } }
+    return { id, name: s.name || localStorage.getItem('kolaChatName') || '', email: s.email || id };
+  },
+  /* browser notification + title badge + tiny beep */
+  notify(title, body, tag, onclick) {
+    try { if ('Notification' in window && Notification.permission === 'granted' && document.visibilityState !== 'visible') { const n = new Notification(title, { body, tag }); n.onclick = () => { window.focus(); onclick && onclick(); n.close(); }; } } catch (e) {}
+    try { if (localStorage.getItem('chatSound') !== '0') { const c = this._ac = this._ac || new (window.AudioContext || window.webkitAudioContext)(); const o = c.createOscillator(), g = c.createGain(); o.connect(g); g.connect(c.destination); o.frequency.value = 880; g.gain.setValueAtTime(.06, c.currentTime); g.gain.exponentialRampToValueAtTime(.0001, c.currentTime + .25); o.start(); o.stop(c.currentTime + .26); } } catch (e) {}
+  },
+  setTitleBadge(n, base) { document.title = (n > 0 ? `(${n > 99 ? '99+' : n}) ` : '') + base; },
+  async uploadImage(file, onProg, onXhr) {
+    const blob = await compress(file); const fd = new FormData(); fd.append('image', blob);
+    return new Promise((res, rej) => { const x = new XMLHttpRequest(); x.open('POST', 'https://api.imgbb.com/1/upload?key=' + IMGBB_KEY);
+      x.upload.onprogress = e => e.lengthComputable && onProg && onProg(e.loaded / e.total);
+      x.onload = () => { try { const j = JSON.parse(x.responseText); j.success ? res(j.data.url) : rej(new Error(j.error && j.error.message || 'Upload failed')); } catch (e) { rej(new Error('Upload failed')); } };
+      x.onerror = () => rej(new Error('Network error')); x.onabort = () => rej(new Error('cancelled')); onXhr && onXhr(x); x.send(fd); });
+  },
+  ChatView: null
+};
+function compress(file) {
+  return new Promise(res => { if (file.type === 'image/gif' || file.size < 250e3) return res(file);
+    const img = new Image(); const u = URL.createObjectURL(file);
+    img.onload = () => { const M = 1280, r = Math.min(1, M / Math.max(img.width, img.height)); const c = document.createElement('canvas'); c.width = img.width * r; c.height = img.height * r;
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(u); c.toBlob(b => res(b || file), 'image/jpeg', .8); };
+    img.onerror = () => res(file); img.src = u; });
+}
+
+/* ───────────────────────── CHAT VIEW (conversation component) ─────────────────────────
+   new ChatCore.ChatView({ viewer:'user'|'admin', box, input, sendBtn, imgInput, attachBtn, preview, replyBar, pill, typingEl, statusEl, onThread })
+   viewer 'user'  = student app, viewer 'admin' = admin app. All DOM ids are supplied by the page, all looks by the page's CSS.   */
+class ChatView {
+  constructor(o) {
+    Object.assign(this, o); this.core = Core; this.be = Core.be; this.isAdmin = o.viewer === 'admin';
+    this.rows = new Map(); this.local = new Map(); this.pendingImgs = []; this.replyTo = null; this.marked = new Set(); this.msgs = []; this.older = [];
+    this.box.innerHTML = '<button class="cv-more" style="display:none">Load earlier messages</button><div class="cv-empty" style="display:none"></div><div class="cv-list"></div>';
+    this.list = this.box.querySelector('.cv-list'); this.moreBtn = this.box.querySelector('.cv-more'); this.emptyEl = this.box.querySelector('.cv-empty');
+    this.moreBtn.onclick = () => this.loadMore();
+    this.sendBtn.onclick = () => this.send();
+    this.input.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey && !/Mobi|Android/i.test(navigator.userAgent)) { e.preventDefault(); this.send(); } });
+    this.input.addEventListener('input', () => { this.input.style.height = 'auto'; this.input.style.height = Math.min(this.input.scrollHeight, 120) + 'px'; this._typing(); this._syncSend(); });
+    if (this.imgInput) { this.imgInput.onchange = () => this.addImages(this.imgInput.files); if (this.attachBtn) this.attachBtn.onclick = () => this.imgInput.click(); }
+    this.box.addEventListener('scroll', () => { if (this._near()) this.pill && this.pill.classList.remove('show'); }, { passive: true });
+    if (this.pill) this.pill.onclick = () => this.toBottom(true);
+    document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') this._markRead(); });
+    this.box.addEventListener('click', e => this._click(e));
+    this.box.addEventListener('contextmenu', e => { const r = e.target.closest('.cv-row'); if (r && r.dataset.id) { e.preventDefault(); this.menu(r); } });
+    let lp; this.box.addEventListener('touchstart', e => { const r = e.target.closest('.cv-row'); if (r && r.dataset.id && !r.dataset.id.startsWith('local_')) lp = setTimeout(() => { this.menu(r); lp = 0; }, 450); }, { passive: true });
+    ['touchend', 'touchmove', 'touchcancel'].forEach(ev => this.box.addEventListener(ev, () => { clearTimeout(lp); }, { passive: true }));
+    this._tick = setInterval(() => this._paintTyping(), 2000);
+  }
+  open(uid, ch, meta) {
+    this.close(); this.uid = uid; this.ch = ch; this.meta = meta || {}; this.limit = 40; this.firstLoad = true; this.msgs = []; this.older = []; this.noMore = false;
+    this.list.innerHTML = ''; this.rows.clear(); this.marked.clear(); this.emptyEl.style.display = 'none'; this.cancelReply(); this._setStatus('connecting');
+    this.unsub = this.be.watchMessages(uid, ch, this.limit, (docs, err, ordered) => {
+      if (err) { this._setStatus('error', err.message); return; }
+      this._setStatus('ok'); this.ordered = ordered; this.msgs = docs; this.render();
+    });
+    window.addEventListener('online', this._on = () => this._setStatus('ok')); window.addEventListener('offline', this._off = () => this._setStatus('offline'));
+    if (!navigator.onLine) this._setStatus('offline');
+  }
+  close() { if (this.unsub) { this.unsub(); this.unsub = null; } if (this.uid) this.be.typing(this.uid, this.ch, this.viewer, false); clearTimeout(this._tt); window.removeEventListener('online', this._on); window.removeEventListener('offline', this._off); this.uid = null; this.closeMenu(); }
+  _setStatus(s, m) { if (this.statusEl) { this.statusEl.dataset.state = s; this.statusEl.textContent = s === 'offline' ? 'Offline — messages will send when you reconnect' : s === 'connecting' ? 'Connecting…' : s === 'error' ? 'Connection problem: ' + (m || '') : ''; } }
+  _near() { return this.box.scrollHeight - this.box.scrollTop - this.box.clientHeight < 140; }
+  toBottom(smooth) { this.box.scrollTo({ top: this.box.scrollHeight, behavior: smooth ? 'smooth' : 'auto' }); this.pill && this.pill.classList.remove('show'); }
+
+  render() {
+    const all = new Map(); [...this.older, ...this.msgs].forEach(m => all.set(m.id, m));
+    const cids = new Set([...all.values()].map(m => m.cid).filter(Boolean));
+    this.local.forEach((l, cid) => { if (cids.has(cid) && !l.failed) { l.blobs && l.blobs.forEach(b => URL.revokeObjectURL(b)); this.local.delete(cid); } });
+    const arr = [...all.values()].sort((a, b) => a.timestamp < b.timestamp ? -1 : a.timestamp > b.timestamp ? 1 : a.id < b.id ? -1 : 1);
+    this.local.forEach((l, cid) => arr.push({ id: 'local_' + cid, _local: l, cid, sender: this.viewer, text: l.text, images: l.blobs || [], timestamp: l.ts, replyTo: l.replyTo, read: false }));
+    this.emptyEl.style.display = arr.length ? 'none' : 'block'; if (!arr.length) this.emptyEl.innerHTML = this.emptyHtml || 'No messages yet — say hello 👋';
+    this.moreBtn.style.display = (this.ordered && !this.noMore && this.msgs.length >= this.limit) ? 'block' : 'none';
+    const near = this._near(), prevLast = this._lastId; let added = 0, lastMine = false, lastDay = '';
+    const keep = new Set();
+    arr.forEach((m, i) => {
+      keep.add(m.id); const day = fmtDay(m.timestamp), showDay = day !== lastDay; lastDay = day;
+      const mine = m.sender === this.viewer; const sig = JSON.stringify([m.text, m.images && m.images.length, m.read, m._pending, m.reactions, showDay, m._local && [m._local.failed, m._local.pct], !!m.deleted]);
+      let r = this.rows.get(m.id);
+      if (!r) { const el = this._build(m, mine, showDay, day); r = { el, sig }; this.rows.set(m.id, r); el.classList.add('cv-new'); if (!this.firstLoad && !mine) added++; }
+      else if (r.sig !== sig) { const el = this._build(m, mine, showDay, day); r.el.replaceWith(el); r.el = el; r.sig = sig; }
+      const cur = this.list.children[i]; if (cur !== r.el) this.list.insertBefore(r.el, cur || null);
+      if (i === arr.length - 1) { lastMine = mine; this._lastId = m.id; }
+    });
+    this.rows.forEach((r, id) => { if (!keep.has(id)) { r.el.remove(); this.rows.delete(id); } });
+    if (this.firstLoad && arr.length) { this.firstLoad = false; requestAnimationFrame(() => this.toBottom()); }
+    else if (this._lastId !== prevLast) { if (near || lastMine) requestAnimationFrame(() => this.toBottom(true)); else if (this.pill) { this.pill.classList.add('show'); this.pill.dataset.n = (+this.pill.dataset.n || 0) + added; this.pill.textContent = '↓ ' + (this.pill.dataset.n > 0 ? this.pill.dataset.n + ' new' : 'Latest'); } }
+    this._markRead(); this._paintTyping();
+  }
+  _build(m, mine, showDay, day) {
+    const el = document.createElement('div'); el.className = 'cv-row ' + (mine ? 'cv-sent' : 'cv-recv'); el.dataset.id = m.id;
+    const imgs = (m.images && m.images.length ? m.images : (m.imageUrl ? [m.imageUrl] : [])); const L = m._local;
+    let tick = ''; if (mine) tick = L ? (L.failed ? '<span class="cv-tick cv-fail">!</span>' : '<span class="cv-tick cv-wait">🕒</span>') : m._pending ? '<span class="cv-tick cv-wait">🕒</span>' : m.read ? '<span class="cv-tick cv-read">✓✓</span>' : '<span class="cv-tick">✓</span>';
+    const rx = m.reactions ? Object.values(m.reactions).filter(Boolean) : [];
+    const rq = m.replyTo ? `<div class="cv-quote"><b>${esc(m.replyTo.who || '')}</b><span>${esc((m.replyTo.text || '').slice(0, 90))}</span></div>` : '';
+    const im = imgs.length ? `<div class="cv-imgs n${Math.min(imgs.length, 4)}">${imgs.slice(0, 4).map((u, i) => `<img src="${esc(u)}" loading="lazy" data-i="${i}" alt="">`).join('')}${imgs.length > 4 ? `<i class="cv-more-n">+${imgs.length - 4}</i>` : ''}${L && !L.failed ? `<div class="cv-prog"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15"/><circle class="b" cx="18" cy="18" r="15" style="stroke-dasharray:${Math.round((L.pct || 5) * .94)} 100"/></svg><b>${Math.round((L.pct || 0))}%</b></div>` : ''}</div>` : '';
+    const voice = m.voiceUrl ? `<audio controls preload="none" src="${esc(m.voiceUrl)}"></audio>` : '';
+    const retry = L && L.failed ? `<button class="cv-retry" data-retry="${esc(m.cid)}">⚠ Not sent · Tap to retry</button>` : '';
+    el.innerHTML = `${showDay ? `<div class="cv-day"><span>${esc(day)}</span></div>` : ''}<div class="cv-line"><div class="cv-bub">${rq}${im}${voice}${m.text ? `<div class="cv-text">${linkify(m.text)}</div>` : ''}<div class="cv-meta"><time>${fmtTime(m.timestamp)}</time>${tick}</div>${rx.length ? `<div class="cv-rx">${rx.map(e => `<span>${esc(e)}</span>`).join('')}</div>` : ''}${retry}</div></div>`;
+    el._m = m; return el;
+  }
+  _click(e) {
+    const r = e.target.closest('.cv-row'); if (!r) return;
+    const rt = e.target.closest('[data-retry]'); if (rt) return this.retry(rt.dataset.retry);
+    const im = e.target.closest('.cv-imgs img'); if (im) { const m = r._m; const list = m.images && m.images.length ? m.images : [m.imageUrl]; return this.lightbox(list, +im.dataset.i); }
+    if (e.target.closest('a,audio')) return;
+    if (window.matchMedia('(hover:none)').matches === false && r.dataset.id && !r.dataset.id.startsWith('local_')) this.menu(r);
+  }
+  lightbox(list, i) { const o = document.createElement('div'); o.className = 'cv-lightbox'; o.innerHTML = `<img src="${esc(list[i])}"><button>✕</button>${list.length > 1 ? '<i class="p">‹</i><i class="n">›</i>' : ''}`; const img = o.querySelector('img');
+    o.onclick = e => { if (e.target.classList.contains('p')) { i = (i + list.length - 1) % list.length; img.src = list[i]; } else if (e.target.classList.contains('n')) { i = (i + 1) % list.length; img.src = list[i]; } else if (e.target !== img) o.remove(); }; document.body.appendChild(o); }
+  menu(row) {
+    this.closeMenu(); const m = row._m; if (!m || m._local) return; const mine = m.sender === this.viewer; const o = document.createElement('div'); o.className = 'cv-menu';
+    o.innerHTML = `<div class="cv-emojis">${['👍', '❤️', '😂', '😮', '🙏'].map(e => `<button data-e="${e}">${e}</button>`).join('')}</div><button data-a="reply">↩ Reply</button>${m.text ? '<button data-a="copy">⧉ Copy</button>' : ''}${mine || this.isAdmin ? '<button data-a="del" class="danger">🗑 Delete</button>' : ''}`;
+    o.onclick = e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.e) { const cur = m.reactions && m.reactions[this.viewer]; this.be.react(m.id, this.viewer, cur === b.dataset.e ? null : b.dataset.e); }
+      else if (b.dataset.a === 'reply') this.setReply(m); else if (b.dataset.a === 'copy') navigator.clipboard && navigator.clipboard.writeText(m.text); else if (b.dataset.a === 'del') { if (confirm('Delete this message for everyone?')) this.be.remove(m.id); } this.closeMenu(); };
+    document.body.appendChild(o); const r = row.querySelector('.cv-bub').getBoundingClientRect(); const w = o.offsetWidth, h = o.offsetHeight;
+    o.style.left = Math.max(8, Math.min(innerWidth - w - 8, mine ? r.right - w : r.left)) + 'px'; o.style.top = Math.max(8, Math.min(innerHeight - h - 8, r.bottom + 6 + h > innerHeight ? r.top - h - 6 : r.bottom + 6)) + 'px';
+    this._mc = ev => { if (!o.contains(ev.target)) this.closeMenu(); }; setTimeout(() => document.addEventListener('pointerdown', this._mc, true), 0); this._menu = o;
+  }
+  closeMenu() { if (this._menu) { this._menu.remove(); this._menu = null; document.removeEventListener('pointerdown', this._mc, true); } }
+  setReply(m) { this.replyTo = { id: m.id, who: m.sender === 'admin' ? (this.isAdmin ? 'You' : (Core.CHANNELS[this.ch] || {}).name || 'Support') : (this.isAdmin ? (m.userName || 'Student') : 'You'), text: m.text || (m.images && m.images.length ? '📷 Photo' : '') };
+    if (this.replyBar) { this.replyBar.innerHTML = `<div><b>${esc(this.replyTo.who)}</b><span>${esc(this.replyTo.text.slice(0, 80))}</span></div><button>✕</button>`; this.replyBar.classList.add('show'); this.replyBar.querySelector('button').onclick = () => this.cancelReply(); } this.input.focus(); }
+  cancelReply() { this.replyTo = null; if (this.replyBar) { this.replyBar.classList.remove('show'); this.replyBar.innerHTML = ''; } }
+  addImages(files) { Array.from(files || []).forEach(f => { if (!/^image\/(jpeg|png|gif|webp)/.test(f.type)) return alert(f.name + ': only JPG/PNG/GIF/WEBP allowed'); if (f.size > 10 * 1048576) return alert(f.name + ' is over 10 MB'); if (this.pendingImgs.length < 6) this.pendingImgs.push(f); });
+    this.imgInput.value = ''; this._paintPreview(); this._syncSend(); }
+  _paintPreview() { if (!this.preview) return; this.preview.innerHTML = this.pendingImgs.map((f, i) => `<div><img src="${URL.createObjectURL(f)}"><button data-i="${i}">✕</button></div>`).join(''); this.preview.classList.toggle('show', !!this.pendingImgs.length);
+    this.preview.onclick = e => { const b = e.target.closest('button'); if (b) { this.pendingImgs.splice(+b.dataset.i, 1); this._paintPreview(); this._syncSend(); } }; }
+  _syncSend() { this.sendBtn.classList.toggle('ready', !!(this.input.value.trim() || this.pendingImgs.length)); }
+  _typing() { if (!this.uid) return; const now = Date.now(); if (!this._lt || now - this._lt > 3500) { this._lt = now; this.be.typing(this.uid, this.ch, this.viewer, true); } clearTimeout(this._tt); this._tt = setTimeout(() => { this._lt = 0; this.be.typing(this.uid, this.ch, this.viewer, false); }, 4500); }
+  setThread(t) { this.thread = t; this._paintTyping(); }
+  _paintTyping() { if (!this.typingEl) return; const other = this.isAdmin ? 'user' : 'admin'; const ts = this.thread && this.thread.typing && this.thread.typing[other]; const on = ts && Date.now() - ts < 6000; this.typingEl.classList.toggle('show', !!on); if (on && this._near()) this.box.scrollTop = this.box.scrollHeight; }
+  /* mark the OTHER side's messages as read — only while this tab is visible & this chat is open; one batch, never re-fires for the same ids */
+  _markRead() {
+    if (!this.uid || document.visibilityState !== 'visible') return;
+    const ids = this.msgs.filter(m => m.sender !== this.viewer && !m.read && !m._pending && !this.marked.has(m.id)).map(m => m.id);
+    const k = this.viewer === 'admin' ? 'unreadAdmin' : 'unreadUser'; const had = this.thread && this.thread[k] > 0;
+    if (!ids.length && !had) return; ids.forEach(i => this.marked.add(i)); if (had && this.thread) this.thread[k] = 0;
+    this.be.markRead(this.uid, this.ch, this.viewer, ids, had).catch(() => ids.forEach(i => this.marked.delete(i)));
+  }
+  async loadMore() {
+    const oldest = [...this.older, ...this.msgs].map(m => m.timestamp).sort()[0]; if (!oldest) return; this.moreBtn.textContent = 'Loading…';
+    try { const o = await this.be.loadOlder(this.uid, this.ch, oldest, 40); if (o.length < 40) this.noMore = true; const h = this.box.scrollHeight; this.older = [...o, ...this.older]; this.render(); this.box.scrollTop += this.box.scrollHeight - h; } catch (e) { alert('Could not load: ' + e.message); }
+    this.moreBtn.textContent = 'Load earlier messages';
+  }
+  send() {
+    const text = this.input.value.trim(), files = this.pendingImgs.slice(); if (!text && !files.length || !this.uid) return;
+    const base = { userId: this.uid, userName: this.meta.userName || '', userEmail: this.meta.userEmail || this.uid, sender: this.viewer, channel: this.ch, text, replyTo: this.replyTo };
+    this.input.value = ''; this.input.style.height = 'auto'; this.pendingImgs = []; this._paintPreview(); this.cancelReply(); this._syncSend();
+    clearTimeout(this._tt); this._lt = 0; this.be.typing(this.uid, this.ch, this.viewer, false);
+    if (this.autoBlur) this.input.blur();
+    if (!files.length) { this._write({ ...base, id: this.be.newId() }); return; }
+    const cid = 'c' + uid8(); const blobs = files.map(f => URL.createObjectURL(f)); const l = { text, blobs, ts: new Date().toISOString(), pct: 3, replyTo: base.replyTo, files, base };
+    this.local.set(cid, l); this.render(); this._upload(cid);
+  }
+  async _upload(cid) {
+    const l = this.local.get(cid); if (!l) return; l.failed = false; this.render(); const prog = new Array(l.files.length).fill(0);
+    try {
+      const urls = await Promise.all(l.files.map((f, i) => Core.uploadImage(f, p => { prog[i] = p; l.pct = Math.max(3, prog.reduce((a, b) => a + b, 0) / prog.length * 100); this._tickPct(cid); })));
+      this._write({ ...l.base, id: this.be.newId(), images: urls, cid }, cid);
+    } catch (e) { l.failed = true; this.render(); }
+  }
+  _tickPct(cid) { const r = this.rows.get('local_' + cid); const l = this.local.get(cid); if (!r || !l) return; const b = r.el.querySelector('.cv-prog .b'), t = r.el.querySelector('.cv-prog b'); if (b) b.style.strokeDasharray = Math.round(l.pct * .94) + ' 100'; if (t) t.textContent = Math.round(l.pct) + '%'; }
+  _write(payload, cid) {
+    if (!cid) payload.cid = payload.id;
+    const p = this.be.send(payload); p && p.catch && p.catch(err => { console.error('[chat] send failed', err); const c = cid || payload.id; this.local.set(c, this.local.get(c) || { text: payload.text, blobs: null, ts: new Date().toISOString(), replyTo: payload.replyTo, base: payload, files: null }); const l = this.local.get(c); l.failed = true; l.payload = payload; this.render(); });
+  }
+  retry(cid) { const l = this.local.get(cid); if (!l) return; if (l.files) return this._upload(cid); if (l.payload) { l.failed = false; this.render(); this._write(l.payload, cid); } }
+  destroy() { this.close(); clearInterval(this._tick); }
+}
+Core.ChatView = ChatView;
+window.ChatCore = Core;
+})();
+
+</script>
+<script>
+/* ═════ ADMIN DATA ADAPTER — works with your EXISTING supportChats format (no thread index needed) ═════ */
+(function(){
+const C=window.ChatCore;
+const LEG={
+  name:'legacy',
+  bind(fb){ this.fb=fb; },
+  /* last N days of messages (single-field range → no index) — drives inbox list + analytics */
+  watchWindow(days,cb){ const f=this.fb.f,db=this.fb.db; const since=new Date(Date.now()-days*864e5).toISOString();
+    return f.onSnapshot(f.query(f.collection(db,'supportChats'),f.where('timestamp','>=',since)),s=>cb(s.docs.map(d=>{const x=d.data();return{id:d.id,userId:x.userId,userName:x.userName,userEmail:x.userEmail,sender:x.sender,channel:x.channel,text:x.text||'',timestamp:x.timestamp,read:!!x.read,images:x.images&&x.images.length?[1]:(x.imageUrl?[1]:[]),voiceUrl:x.voiceUrl,callLog:x.callLog,app:x.app||'website',replyTo:x.replyTo?1:0}})),e=>cb(null,e)); },
+  /* ONLY unread student messages, all time (tiny) */
+  watchUnread(cb){ const f=this.fb.f,db=this.fb.db;
+    return f.onSnapshot(f.query(f.collection(db,'supportChats'),f.where('sender','==','user'),f.where('read','==',false)),s=>cb(s.docs.map(d=>({id:d.id,...d.data()}))),e=>cb(null,e)); },
+  async appUsers(){ const f=this.fb.f; const s=await f.getDocs(f.collection(this.fb.db,'chatAppUsers')); return s.docs.map(d=>({id:d.id,...d.data()})); },
+  /* conversation: ordered+limited when the composite index exists, else all of this student's docs (small) sorted locally */
+  watchMessages(uid,ch,n,cb){ const f=this.fb.f,db=this.fb.db,col=f.collection(db,'supportChats'); let un=null,dead=false;
+    const map=d=>({id:d.id,...d.data(),_pending:d.metadata.hasPendingWrites});
+    const fallback=()=>{ un=f.onSnapshot(f.query(col,f.where('userId','==',uid)),{includeMetadataChanges:true},s=>{ const a=s.docs.map(map).filter(m=>(m.channel==='khufia'?'khufia':'developer')===ch&&!m.callLog).sort((a,b)=>a.timestamp<b.timestamp?-1:1); cb(a.slice(-n),null,false); },e=>cb(null,e)); };
+    un=f.onSnapshot(f.query(col,f.where('userId','==',uid),f.orderBy('timestamp','desc'),f.limit(n*2)),{includeMetadataChanges:true},s=>{ const a=s.docs.map(map).filter(m=>(m.channel==='khufia'?'khufia':'developer')===ch&&!m.callLog); cb(a.slice(0,n),null,false); },e=>{ if(!dead){ console.warn('[admin] index missing → local sort'); fallback(); } });
+    return ()=>{dead=true;un&&un();}; },
+  async loadOlder(){return[];}, newId(){ const f=this.fb.f; return f.doc(f.collection(this.fb.db,'supportChats')).id; },
+  send(m){ const f=this.fb.f,db=this.fb.db; return f.setDoc(f.doc(db,'supportChats',m.id),{userId:m.userId,userName:m.userName,userEmail:m.userEmail||m.userId,sender:'admin',channel:m.channel,text:m.text||'',images:m.images||[],imageUrl:(m.images||[])[0]||'',timestamp:new Date().toISOString(),read:false,delivered:false,app:'admin-desk'}); },
+  markRead(uid,ch,viewer,ids){ if(!ids.length)return Promise.resolve(); const f=this.fb.f,db=this.fb.db,b=f.writeBatch?null:null; return Promise.all(ids.slice(0,100).map(id=>f.updateDoc(f.doc(db,'supportChats',id),{read:true,readAt:Date.now()}))).catch(()=>{}); },
+  react(){return Promise.resolve();}, remove(id){return this.fb.f.deleteDoc(this.fb.f.doc(this.fb.db,'supportChats',id));}, typing(){return Promise.resolve();}
+};
+C.LEG=LEG;
+/* demo adapter (design preview) */
+C.makeDemoAdapter=function(demo){
+  const poll=(fn,cb,ms)=>{ let on=true; const run=async()=>{ if(!on)return; try{cb(await fn());}catch(e){} }; run(); const t=setInterval(run,ms); return()=>{on=false;clearInterval(t);}; };
+  return Object.assign(Object.create(demo),{
+    watchWindow(days,cb){ return poll(async()=>{const r=await demo.analyticsRaw(days);return r.map(x=>({...x,images:x.images&&x.images.length?[1]:[],app:x.id&&+String(x.id).slice(1)%5===0?'chat-app':'website',read:!!x.read}));},cb,2500); },
+    watchUnread(cb){ return poll(async()=>{const r=await demo.analyticsRaw(2);return r.filter(x=>x.sender==='user'&&!x.read);},cb,2500); },
+    async appUsers(){ const n=['Aarav','Priya','Rohit','Ananya','Karan','Sneha','Vikram','Neha','Dev','Isha','Manav','Riya']; const pl=['android','android','android','ios','android','desktop','android','ios']; return n.map((x,i)=>({id:x+i,name:x,platform:pl[i%pl.length],standalone:i%3!==0,sessions:3+i*4%19,firstSeen:new Date(Date.now()-((i*2)%13)*864e5).toISOString(),lastSeen:new Date(Date.now()-(i%5)*36e5*7).toISOString()})); }
+  });
+};
+})();
+
+</script>
+<script>
+(async function(){
+const $=id=>document.getElementById(id),$$=s=>document.querySelectorAll(s),C=window.ChatCore,esc=C.esc,LS=localStorage;
+await C.init();
+if(C.demo){C.be=C.makeDemoAdapter(C.be);}else{C.LEG.bind(C.be);C.be=C.LEG;}
+$('boot').classList.add('hide');if(C.demo)$('demoTag').style.display='block';
+const pin=LS.getItem('adminChatPin');if(pin&&sessionStorage.getItem('acUnlock')!=='1'){$('lock').classList.add('show');await new Promise(r=>{const go=()=>{if($('lockIn').value===pin){sessionStorage.setItem('acUnlock','1');$('lock').classList.remove('show');r();}else{$('lockIn').value='';$('lockIn').focus();}};$('lockGo').onclick=go;$('lockReset').onclick=()=>{if(confirm('Remove the PIN lock on this device? Your chats and data are not affected.')){LS.removeItem('adminChatPin');sessionStorage.setItem('acUnlock','1');$('lock').classList.remove('show');r();}};$('lockIn').onkeydown=e=>e.key==='Enter'&&go();$('lockIn').focus();});}
+let days=+LS.getItem('acDays')||14,msgs=[],unreadDocs=[],threads=[],ch='developer',filter='all',cur=null,first=true,lastTot=0,appUsers=null,real=[],anCh='all',page='overview';
+const ch2=c=>c==='khufia'?'khufia':'developer',seenKey=(u,c)=>'acSeen_'+u+'__'+ch2(c);
+const COL=['#22d3ee','#a78bfa','#34d399','#fbbf24','#f472b6','#fb923c','#60a5fa','#f87171'],col=s=>COL[[...String(s)].reduce((a,c)=>a+c.charCodeAt(0),0)%COL.length];
+const view=new C.ChatView({viewer:'admin',box:$('msgs'),input:$('inp'),sendBtn:$('send'),imgInput:$('file'),attachBtn:$('att'),preview:$('preview'),replyBar:$('replybar'),pill:$('pill'),typingEl:$('typing'),statusEl:$('banner')});
+view.emptyHtml='No messages yet';
+/* keyboard stays open after Send */
+['mousedown','pointerdown'].forEach(ev=>$('send').addEventListener(ev,e=>e.preventDefault()));
+$('send').addEventListener('click',()=>setTimeout(()=>$('inp').focus({preventScroll:true}),60));
+/* ───── tiny SVG chart kit (no libraries, works offline) ───── */
+let _id=0;const SV={
+ smooth(p){if(!p.length)return'';let d=`M${p[0][0]} ${p[0][1]}`;for(let i=1;i<p.length;i++){const m=(p[i-1][0]+p[i][0])/2;d+=` C${m} ${p[i-1][1]},${m} ${p[i][1]},${p[i][0]} ${p[i][1]}`}return d},
+ spark(v,c){const w=90,h=34,mx=Math.max(1,...v),n=v.length,p=v.map((x,i)=>[2+i*(w-4)/Math.max(1,n-1),h-3-(h-8)*x/mx]);return`<svg class="sp1" viewBox="0 0 ${w} ${h}"><path d="${SV.smooth(p)}" fill="none" stroke="${c}" stroke-width="2" stroke-linecap="round"/></svg>`},
+ area(labels,series,h=230){const w=640,pl=34,pb=24,pt=12,pr=10,n=labels.length,mx=Math.max(1,...series.flatMap(s=>s.vals)),x=i=>pl+i*(w-pl-pr)/Math.max(1,n-1),y=v=>pt+(h-pt-pb)*(1-v/mx),id='g'+(++_id);let o=`<svg class="ch" viewBox="0 0 ${w} ${h}"><defs>${series.map((s,i)=>`<linearGradient id="${id}${i}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${s.color}" stop-opacity=".45"/><stop offset="1" stop-color="${s.color}" stop-opacity="0"/></linearGradient>`).join('')}</defs>`;
+  for(let i=0;i<=4;i++){const v=mx*i/4;o+=`<line class="axis" x1="${pl}" x2="${w-pr}" y1="${y(v)}" y2="${y(v)}"/><text x="${pl-6}" y="${y(v)+3}" text-anchor="end">${Math.round(v)}</text>`}
+  const st=Math.ceil(n/8);labels.forEach((l,i)=>{if(i%st===0)o+=`<text x="${x(i)}" y="${h-6}" text-anchor="middle">${l}</text>`});
+  series.forEach((s,i)=>{const p=s.vals.map((v,j)=>[x(j),y(v)]),d=SV.smooth(p);o+=`<path d="${d} L${x(n-1)} ${y(0)} L${x(0)} ${y(0)}Z" fill="url(#${id}${i})"/><path d="${d}" fill="none" stroke="${s.color}" stroke-width="2.4" stroke-linecap="round"/>`});
+  return o+'</svg>'+`<div class="lg">${series.map(s=>`<span><i style="background:${s.color}"></i>${s.name}</span>`).join('')}</div>`},
+ bars(vals,labels,color,h=190,every){const w=640,pl=30,pb=24,pt=12,n=vals.length,mx=Math.max(1,...vals),bw=(w-pl-6)/n,st=every||Math.ceil(n/12);let o=`<svg class="ch" viewBox="0 0 ${w} ${h}">`;
+  for(let i=0;i<=3;i++){const v=mx*i/3,yy=pt+(h-pt-pb)*(1-i/3);o+=`<line class="axis" x1="${pl}" x2="${w-6}" y1="${yy}" y2="${yy}"/><text x="${pl-5}" y="${yy+3}" text-anchor="end">${Math.round(v)}</text>`}
+  vals.forEach((v,i)=>{const bh=(h-pt-pb)*v/mx,bx=pl+i*bw+bw*.15;o+=`<rect x="${bx}" y="${h-pb-bh}" width="${bw*.7}" height="${Math.max(0,bh)}" rx="4" fill="${Array.isArray(color)?color[i%color.length]:color}"><title>${labels[i]}: ${v}</title></rect>`;if(i%st===0)o+=`<text x="${bx+bw*.35}" y="${h-7}" text-anchor="middle">${labels[i]}</text>`});return o+'</svg>'},
+ hist(vals,labels,color,h=190){const w=640,pl=30,pb=34,pt=16,n=vals.length,mx=Math.max(1,...vals),bw=(w-pl-6)/n;let o=`<svg class="ch" viewBox="0 0 ${w} ${h}">`;
+  for(let i=0;i<=3;i++){const yy=pt+(h-pt-pb)*(1-i/3);o+=`<line class="axis" x1="${pl}" x2="${w-6}" y1="${yy}" y2="${yy}"/><text x="${pl-5}" y="${yy+3}" text-anchor="end">${Math.round(mx*i/3)}</text>`}
+  vals.forEach((v,i)=>{const bh=(h-pt-pb)*v/mx,bx=pl+i*bw;o+=`<rect x="${bx+1}" y="${h-pb-bh}" width="${bw-2}" height="${Math.max(0,bh)}" fill="${color}" opacity=".85"/><text x="${bx+bw/2}" y="${h-pb-bh-4}" text-anchor="middle" style="fill:#eef0ff;font-weight:700">${v||''}</text><text x="${bx+bw/2}" y="${h-16}" text-anchor="middle">${labels[i]}</text>`});return o+`<text x="${w/2}" y="${h-2}" text-anchor="middle">distribution</text></svg>`},
+ donut(items,o={}){const tot=items.reduce((a,b)=>a+b.value,0)||1,r=o.pie?25:38,sw=o.pie?50:15,C2=2*Math.PI*r;let off=0,s=`<svg class="ch" viewBox="0 0 100 100" style="transform:rotate(-90deg)"><circle cx="50" cy="50" r="${r}" fill="none" stroke="rgba(255,255,255,.07)" stroke-width="${sw}"/>`;
+  items.forEach(it=>{const l=it.value/tot*C2;s+=`<circle cx="50" cy="50" r="${r}" fill="none" stroke="${it.color}" stroke-width="${sw}" stroke-dasharray="${l} ${C2-l}" stroke-dashoffset="${-off}"><title>${it.label}: ${it.value}</title></circle>`;off+=l});s+='</svg>';
+  if(o.center)s=`<div style="position:relative;width:150px;flex:none">${s}<div style="position:absolute;inset:0;display:grid;place-items:center;text-align:center;font-family:Sora;font-weight:800;font-size:20px;line-height:1">${o.center}<small style="display:block;font-size:10px;color:var(--mut);font-weight:500;margin-top:3px">${o.sub||''}</small></div></div>`;
+  return`<div class="dn">${s}<div class="lg">${items.map(it=>`<span><i style="background:${it.color}"></i>${it.label} <b>${it.value}</b> · ${Math.round(it.value/tot*100)}%</span>`).join('')}</div></div>`},
+ gauge(p,label,c){p=Math.max(0,Math.min(100,p||0));return`<svg class="ch" viewBox="0 0 200 118"><path d="M20 100 A80 80 0 0 1 180 100" pathLength="100" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="16" stroke-linecap="round"/><path d="M20 100 A80 80 0 0 1 180 100" pathLength="100" fill="none" stroke="${c}" stroke-width="16" stroke-linecap="round" stroke-dasharray="${p} 100"/><text x="100" y="86" text-anchor="middle" style="fill:#eef0ff;font-size:30px;font-weight:800;font-family:Sora">${Math.round(p)}%</text><text x="100" y="106" text-anchor="middle">${label}</text></svg>`},
+ heat(g){const mx=Math.max(1,...g.flat()),dn=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];return`<div class="heat"><span></span>${Array.from({length:24},(_,h)=>`<span class="h">${h%3?'':h}</span>`).join('')}${g.map((r,d)=>`<span class="d">${dn[d]}</span>`+r.map((v,h)=>`<span class="cell" title="${dn[d]} ${h}:00 — ${v}" style="opacity:${v?.12+v/mx*.88:.05}"></span>`).join('')).join('')}</div>`},
+ flow(nodes){const bw=104,bh=70,gap=34,w=nodes.length*(bw+gap)-gap+20,h=150,cols=['#22d3ee','#60a5fa','#a78bfa','#34d399','#fbbf24','#f472b6'];let o=`<svg class="ch" viewBox="0 0 ${w} ${h}"><defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8b90b8"/></marker></defs>`;
+  nodes.forEach((n,i)=>{const x=10+i*(bw+gap),c=cols[i%cols.length];o+=`<rect x="${x}" y="30" width="${bw}" height="${bh}" rx="16" fill="${c}" fill-opacity=".14" stroke="${c}" stroke-opacity=".7"/><text x="${x+bw/2}" y="62" text-anchor="middle" style="fill:#fff;font-size:20px;font-weight:800;font-family:Sora">${n.v}</text><text x="${x+bw/2}" y="82" text-anchor="middle" style="font-size:9.5px">${n.t}</text>`;
+   if(i>0){const pv=nodes[i-1].v,pc=pv?Math.round(Math.min(n.v,pv)/pv*100):0,x0=x-gap+2;o+=`<line x1="${x0}" y1="65" x2="${x-4}" y2="65" stroke="#8b90b8" stroke-width="1.6" marker-end="url(#ar)"/><text x="${x-gap/2}" y="56" text-anchor="middle" style="fill:#eef0ff;font-weight:700">${pc}%</text>`;if(pv>n.v)o+=`<text x="${x-gap/2}" y="124" text-anchor="middle" style="fill:#fb7185">−${pv-n.v}</text>`}});return o+'</svg>'},
+ rank(l,u){const mx=Math.max(1,...l.map(x=>x.n));return l.map((s,i)=>`<div class="rk"><div class="n">${i+1}</div><div class="t"><b>${esc(s.name)}</b><div class="bar"><i style="width:${s.n/mx*100}%"></i></div></div><em>${s.n}${u||''}</em></div>`).join('')||'<div class="empty">No data</div>'}
+};
+const kpi=(l,v,c,i,sp)=>`<div class="glass kpi ${c||''}"><span>${l}</span><b>${v}</b><i>${i||''}</i>${sp?SV.spark(sp,'currentColor'):''}</div>`;
+/* ───── derive threads from the message window (no extra collection needed) ───── */
+function derive(){
+  real=msgs.filter(m=>!m.callLog&&m.userId&&m.timestamp);const T={};
+  real.forEach(m=>{const k=C.tid(m.userId,ch2(m.channel));const t=T[k]=T[k]||{id:k,userId:m.userId,userName:m.userName||'Student',userEmail:m.userEmail||m.userId,channel:ch2(m.channel),lastAt:'',lastSender:'user',lastText:'',count:0,unreadAdmin:0,viaApp:false};
+    t.count++;if(m.sender==='user'&&m.userName)t.userName=m.userName;if(m.app==='chat-app')t.viaApp=true;if(m.timestamp>=t.lastAt){t.lastAt=m.timestamp;t.lastSender=m.sender;t.lastText=m.text||(m.voiceUrl?'🎤 Voice':(m.images&&m.images.length?'📷 Photo':''))}});
+  const un={};unreadDocs.forEach(x=>{if(x.callLog||!x.userId)return;const k=C.tid(x.userId,ch2(x.channel));if((x.timestamp||'')<=(LS.getItem(seenKey(x.userId,x.channel))||''))return;un[k]=(un[k]||0)+1;if(!T[k])T[k]={id:k,userId:x.userId,userName:x.userName||'Student',userEmail:x.userEmail||x.userId,channel:ch2(x.channel),lastAt:x.timestamp,lastSender:'user',lastText:x.text||'',count:1,unreadAdmin:0}});
+  Object.keys(un).forEach(k=>T[k].unreadAdmin=un[k]);threads=Object.values(T).sort((a,b)=>a.lastAt<b.lastAt?1:-1);
+}
+const typingOn=t=>false;
+function refresh(){derive();paintOverview();paintList();if(cur){const t=threads.find(x=>x.id===cur.id);if(t){cur=t;view.setThread(t)}}
+  if(page==='analytics')paintAnalytics();if(page==='app')paintApp();
+  const un={developer:0,khufia:0};let tot=0;threads.forEach(t=>{un[t.channel]+=t.unreadAdmin;tot+=t.unreadAdmin});
+  ['developer','khufia'].forEach(c=>{const b=$('c-'+c);b.textContent=un[c];b.classList.toggle('show',un[c]>0)});const nb=$('nb-inbox');nb.textContent=tot>99?'99+':tot;nb.classList.toggle('show',tot>0);C.setTitleBadge(tot,'AlokVerse · Command Desk');
+  if(!first&&tot>lastTot){const n=threads.filter(t=>t.lastSender==='user'&&t.unreadAdmin>0)[0];if(n&&!(cur&&cur.id===n.id&&document.visibilityState==='visible'))C.notify('💬 '+n.userName,n.lastText||'New message',n.id,()=>{setCh(n.channel);openThread(n.id);go('inbox')})}
+  lastTot=tot;first=false}
+/* ───── subscriptions ───── */
+let unWin=null;function subWin(){unWin&&unWin();unWin=C.be.watchWindow(days,(m,e)=>{if(!m){console.warn(e);return}msgs=m;refresh()});$$('#ovRange button,#anDays button').forEach(b=>b.classList.toggle('on',+b.dataset.d===days));$('winSt').textContent=`Reading the last ${days} days in one live query + only UNREAD student messages for the dots. Change it from Home or Analytics.`}
+C.be.watchUnread((d,e)=>{if(!d){console.warn(e);return}unreadDocs=d;refresh()});subWin();
+/* ───── navigation ───── */
+function go(p){page=p;$$('.page').forEach(x=>x.classList.toggle('on',x.id==='p-'+p));$$('.nv').forEach(x=>x.classList.toggle('on',x.dataset.p===p));if(p==='analytics')paintAnalytics();if(p==='app')loadApp();if(p==='settings')paintSettings()}
+$$('.nv').forEach(b=>b.onclick=()=>go(b.dataset.p));
+$$('.chc').forEach(b=>b.onclick=()=>{setCh(b.dataset.ch);go('inbox')});
+function setCh(c){ch=c;$$('#chSeg button').forEach(b=>b.classList.toggle('on',b.dataset.ch===c));lastHtml='';paintList()}
+$$('#chSeg button').forEach(b=>b.onclick=()=>setCh(b.dataset.ch));
+$$('#flt button').forEach(b=>b.onclick=()=>{filter=b.dataset.f;$$('#flt button').forEach(x=>x.classList.toggle('on',x===b));lastHtml='';paintList()});$('q').oninput=()=>{lastHtml='';paintList()};
+$$('#ovRange button,#anDays button').forEach(b=>b.onclick=()=>{days=+b.dataset.d;LS.setItem('acDays',days);subWin()});
+/* ───── overview ───── */
+function paintOverview(){
+  const wa={developer:0,khufia:0},st={developer:0,khufia:0},un={developer:0,khufia:0};threads.forEach(t=>{st[t.channel]++;un[t.channel]+=t.unreadAdmin;if(t.lastSender==='user')wa[t.channel]++});
+  ['developer','khufia'].forEach(c=>{$('o-un-'+c).textContent=un[c];$('o-wa-'+c).textContent=wa[c];$('o-th-'+c).textContent=st[c]});
+  document.querySelectorAll('.rd').forEach(e=>e.textContent=days);
+  const a=C.computeAnalytics(real,threads,days),pd=a.perDay,td=pd[pd.length-1]||{user:0,admin:0},yd=pd[pd.length-2]||{user:0,admin:0},tt=td.user+td.admin,yt=yd.user+yd.admin,dl=yt?Math.round((tt-yt)/yt*100):0;
+  const tu=threads.reduce((s,t)=>s+t.unreadAdmin,0),tw=wa.developer+wa.khufia;
+  $('ovKpis').innerHTML=kpi('Unread',tu,tu?'d':'b','needs attention')+kpi('Waiting reply',tw,tw?'c':'b','students')+kpi('Messages today',tt,'a',(dl>=0?'▲ ':'▼ ')+Math.abs(dl)+'% vs yesterday',pd.map(d=>d.user+d.admin))+kpi('Active students',a.studentsN,'f','in last '+days+' days',pd.map(d=>d.user))+kpi('Avg first reply',C.fmtDur(a.avgResp),'e','median '+C.fmtDur(a.medResp))+kpi('Read rate',a.readRate==null?'—':a.readRate+'%','b','your messages read');
+  $('ovArea').innerHTML=SV.area(pd.map(d=>d.label),[{name:'Students',vals:pd.map(d=>d.user),color:'#22d3ee'},{name:'You',vals:pd.map(d=>d.admin),color:'#a78bfa'}]);
+  $('ovGauge').innerHTML=SV.gauge(a.fastPct||0,'replied within 1 hour',(a.fastPct||0)>=70?'#34d399':(a.fastPct||0)>=40?'#fbbf24':'#fb7185')+`<div class="lg" style="justify-content:center"><span>Avg <b>${C.fmtDur(a.avgResp)}</b></span><span>Median <b>${C.fmtDur(a.medResp)}</b></span></div>`;
+  const w=threads.filter(t=>t.lastSender==='user').sort((a,b)=>a.lastAt<b.lastAt?-1:1).slice(0,6);
+  $('ovWait').innerHTML=w.length?w.map(t=>`<div class="th" data-id="${esc(t.id)}"><div class="a" style="background:${col(t.userName)}">${esc((t.userName||'?')[0].toUpperCase())}</div><div class="m"><div class="nm">${esc(t.userName)}<em>${C.fmtAgo(t.lastAt)} · ${t.channel==='khufia'?'🕵️':'👨‍💻'}</em></div><div class="pv">${esc(t.lastText)}</div></div></div>`).join(''):'<div class="empty"><b>🎉</b>All caught up!</div>';
+  $$('#ovWait .th').forEach(e=>e.onclick=()=>{const t=threads.find(x=>x.id===e.dataset.id);if(t){setCh(t.channel);openThread(t.id);go('inbox')}});
+  $('ovSub').textContent=`${a.total.toLocaleString()} messages · ${a.studentsN} students · last ${days} days`}
+/* ───── inbox ───── */
+let lastHtml='';function paintList(){const q=$('q').value.trim().toLowerCase();let l=threads.filter(t=>t.channel===ch);if(filter==='unread')l=l.filter(t=>t.unreadAdmin>0);if(filter==='wait')l=l.filter(t=>t.lastSender==='user');if(q)l=l.filter(t=>(t.userName+' '+t.userEmail).toLowerCase().includes(q));
+  const h=l.length?l.map(t=>`<div class="th ${cur&&cur.id===t.id?'on':''}" data-id="${esc(t.id)}"><div class="a" style="background:${col(t.userName)}">${esc((t.userName||'?')[0].toUpperCase())}</div><div class="m"><div class="nm"><span>${esc(t.userName)}${t.viaApp?'<span class="app-tag">APP</span>':''}</span><em>${C.fmtAgo(t.lastAt)}</em></div><div class="pv" style="${t.unreadAdmin?'color:var(--tx);font-weight:600':''}">${t.lastSender==='admin'?'↪ You: ':''}${esc(t.lastText)}</div></div>${t.unreadAdmin?`<div class="ub">${t.unreadAdmin>9?'9+':t.unreadAdmin}</div>`:(t.lastSender==='user'?'<div class="wt" title="Waiting for your reply"></div>':'')}</div>`).join(''):'<div class="empty"><b>📭</b>Nothing here</div>';
+  if(h===lastHtml)return;lastHtml=h;$('tl').innerHTML=h;$$('#tl .th').forEach(e=>e.onclick=()=>openThread(e.dataset.id))}
+const QUICK=['Hi! 👋 How can I help?','Please share a screenshot 📷','I am checking this now ⏳','Fixed ✅ Please refresh the app','Thanks for the feedback 🙏'];
+$('quick').innerHTML=QUICK.map(q=>`<button>${esc(q)}</button>`).join('');$('quick').onclick=e=>{const b=e.target.closest('button');if(b){$('inp').value=b.textContent;$('inp').dispatchEvent(new Event('input'));$('inp').focus()}};
+function openThread(id){const t=threads.find(x=>x.id===id);if(!t)return;cur=t;LS.setItem(seenKey(t.userId,t.channel),new Date().toISOString());$('noconv').style.display='none';$('cAv').textContent=(t.userName||'?')[0].toUpperCase();$('cAv').style.background=col(t.userName);$('cName').textContent=t.userName;$('cMail').textContent=t.userEmail||t.userId;$('cTag').textContent=t.channel==='khufia'?'🕵️ Khufia':'👨‍💻 Developer';
+  $('p-inbox').classList.add('open');view.open(t.userId,t.channel,{userName:t.userName,userEmail:t.userEmail||t.userId});view.setThread(t);lastHtml='';paintList();setTimeout(refresh,400)}
+$('bk').onclick=()=>{$('p-inbox').classList.remove('open');if(cur)LS.setItem(seenKey(cur.userId,cur.channel),new Date().toISOString());view.close();cur=null;$('noconv').style.display='';lastHtml='';refresh()};
+/* ───── analytics ───── */
+$$('#anCh button').forEach(b=>b.onclick=()=>{anCh=b.dataset.c;$$('#anCh button').forEach(x=>x.classList.toggle('on',x===b));paintAnalytics()});
+function flowData(m){const by={};m.forEach(x=>{(by[C.tid(x.userId,ch2(x.channel))]=by[C.tid(x.userId,ch2(x.channel))]||[]).push(x)});let N=0,seen=0,rep=0,fast=0,follow=0,closed=0;
+  Object.values(by).forEach(a=>{a.sort((p,q)=>p.timestamp<q.timestamp?-1:1);const fu=a.find(x=>x.sender==='user');if(!fu)return;N++;if(a.some(x=>x.sender==='user'&&x.read))seen++;const ra=a.find(x=>x.sender==='admin'&&x.timestamp>fu.timestamp);if(ra){rep++;if(new Date(ra.timestamp)-new Date(fu.timestamp)<=36e5)fast++;if(a.some(x=>x.sender==='user'&&x.timestamp>ra.timestamp))follow++}if(a[a.length-1].sender==='admin')closed++});
+  return[{t:'Students wrote',v:N},{t:'Opened by you',v:seen},{t:'You replied',v:rep},{t:'Replied < 1 hour',v:fast},{t:'Student followed up',v:follow},{t:'Closed by you',v:closed}]}
+const bin=(vals,edges)=>{const c=new Array(edges.length+1).fill(0);vals.forEach(v=>{let i=0;while(i<edges.length&&v>edges[i])i++;c[i]++});return c};
+function paintAnalytics(){
+  const m=anCh==='all'?real:real.filter(x=>ch2(x.channel)===anCh),th=anCh==='all'?threads:threads.filter(t=>t.channel===anCh),a=C.computeAnalytics(m,th,days),pd=a.perDay;
+  $('anSub').textContent=`Last ${days} days · ${a.total.toLocaleString()} messages · ${a.studentsN} students · live`;
+  const rtMin=a.responseTimes.map(x=>x/6e4),rtB=bin(rtMin,[1,5,15,30,60,180,720,1440]),rtL=['<1m','1–5m','5–15m','15–30m','30–60m','1–3h','3–12h','12–24h','>1d'];
+  const per={};m.forEach(x=>{per[x.userId]=(per[x.userId]||0)+1});const pB=bin(Object.values(per),[1,3,6,10,20]),pL=['1','2–3','4–6','7–10','11–20','21+'];
+  const lens=m.filter(x=>x.sender==='user'&&x.text).map(x=>x.text.length),lB=bin(lens,[10,30,60,120,250]),lL=['≤10','11–30','31–60','61–120','121–250','250+'];
+  const wd=new Array(7).fill(0);a.heat.forEach((r,d)=>r.forEach(v=>wd[d]+=v));const dn=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+  const txt=m.filter(x=>x.text&&!(x.images&&x.images.length)).length,img=a.images,voi=a.voice,other=Math.max(0,m.length-txt-img-voi);
+  const age=[0,0,0,0];th.filter(t=>t.lastSender==='user').forEach(t=>{const h=(Date.now()-new Date(t.lastAt))/36e5;age[h<1?0:h<6?1:h<24?2:3]++});
+  const src={website:0,'chat-app':0};m.forEach(x=>{src[x.app==='chat-app'?'chat-app':'website']++});
+  $('anBody').innerHTML=`<div class="grid g4 mb">${kpi('Total messages',a.total.toLocaleString(),'a',a.user+' in · '+a.admin+' out',pd.map(d=>d.user+d.admin))}${kpi('Active students',a.studentsN,'f',Math.round(a.total/Math.max(1,a.studentsN))+' msgs / student')}${kpi('Avg first reply',C.fmtDur(a.avgResp),'e','median '+C.fmtDur(a.medResp))}${kpi('Replied < 1h',a.fastPct==null?'—':a.fastPct+'%',a.fastPct>=70?'b':'c','speed score')}${kpi('Read rate',a.readRate==null?'—':a.readRate+'%','b','student msgs opened')}${kpi('Unanswered now',a.unanswered,a.unanswered?'d':'b','students waiting')}${kpi('Photos / voice',a.images+' / '+a.voice,'','shared media')}${kpi('Peak hour',String(a.peakHour).padStart(2,'0')+':00','a','busiest time')}</div>
+  <div class="glass mb"><h4>Messages per day <em>area chart</em></h4>${SV.area(pd.map(d=>d.label),[{name:'Students',vals:pd.map(d=>d.user),color:'#22d3ee'},{name:'You',vals:pd.map(d=>d.admin),color:'#a78bfa'}],250)}</div>
+  <div class="glass mb"><h4>Conversation flow <em>flowchart · how chats progress</em></h4><div class="flow">${SV.flow(flowData(m))}</div></div>
+  <div class="grid g3 mb"><div class="glass"><h4>Line split <em>donut</em></h4>${SV.donut([{label:'Developer',value:a.byChannel.developer.total,color:'#22d3ee'},{label:'Khufia',value:a.byChannel.khufia.total,color:'#f472b6'}],{center:a.total,sub:'messages'})}</div>
+   <div class="glass"><h4>Who talks more <em>pie chart</em></h4>${SV.donut([{label:'Students',value:a.user,color:'#34d399'},{label:'You',value:a.admin,color:'#a78bfa'}],{pie:true})}</div>
+   <div class="glass"><h4>Content types <em>pie chart</em></h4>${SV.donut([{label:'Text',value:txt,color:'#60a5fa'},{label:'Photos',value:img,color:'#fbbf24'},{label:'Voice',value:voi,color:'#f472b6'},{label:'Other',value:other,color:'#8b90b8'}],{pie:true})}</div></div>
+  <div class="grid g2 mb"><div class="glass"><h4>Reply speed <em>histogram</em></h4>${SV.hist(rtB,rtL,'#34d399')}</div><div class="glass"><h4>Messages per student <em>histogram</em></h4>${SV.hist(pB,pL,'#a78bfa')}</div></div>
+  <div class="grid g2 mb"><div class="glass"><h4>Student message length <em>histogram · characters</em></h4>${SV.hist(lB,lL,'#22d3ee')}</div><div class="glass"><h4>Messages by weekday <em>bar chart</em></h4>${SV.bars(wd,dn,['#22d3ee','#a78bfa','#34d399','#fbbf24','#f472b6','#fb923c','#60a5fa'],190,1)}</div></div>
+  <div class="grid g2 mb"><div class="glass"><h4>Hourly activity <em>bar chart · 24h</em></h4>${SV.bars(a.hourly,a.hourly.map((_,i)=>i),'#22d3ee',190,3)}</div><div class="glass"><h4>Waiting backlog by age <em>bar chart</em></h4>${SV.bars(age,['<1h','1–6h','6–24h','>1d'],['#34d399','#fbbf24','#fb923c','#fb7185'],190,1)}</div></div>
+  <div class="grid g21 mb"><div class="glass"><h4>When do students write? <em>heatmap · day × hour</em></h4>${SV.heat(a.heat)}</div><div class="glass"><h4>Most active students</h4>${SV.rank(a.top)}</div></div>
+  <div class="glass mb"><h4>Where messages come from <em>website vs new chat app</em></h4>${SV.donut([{label:'Main website',value:src.website,color:'#60a5fa'},{label:'New chat app',value:src['chat-app'],color:'#22d3ee'}],{pie:true})}</div>`}
+/* ───── new chat-app tracking ───── */
+async function loadApp(){if(appUsers==null||arguments[0]){$('appBody').innerHTML='<div class="empty"><b>⏳</b>Loading app users…</div>';try{appUsers=await C.be.appUsers()}catch(e){$('appBody').innerHTML='<div class="empty"><b>⚠️</b>'+esc(e.message)+'</div>';return}}paintApp()}
+$('appRf').onclick=()=>loadApp(true);
+function paintApp(){if(!appUsers)return;const U=appUsers,now=Date.now(),H=36e5,act=h=>U.filter(u=>u.lastSeen&&now-new Date(u.lastSeen)<h*H).length,inst=U.filter(u=>u.standalone||u.installedAt).length,ses=U.reduce((a,u)=>a+(u.sessions||0),0);
+  const appMsgs=real.filter(x=>x.app==='chat-app'),nd=14,lab=[],nu=new Array(nd).fill(0),am=new Array(nd).fill(0);for(let i=nd-1;i>=0;i--){const d=new Date(now-i*864e5);lab.push(d.getDate()+'/'+(d.getMonth()+1))}
+  const idx=iso=>{const d=Math.floor((now-new Date(iso))/864e5);return d>=0&&d<nd?nd-1-d:-1};U.forEach(u=>{if(u.firstSeen){const i=idx(u.firstSeen);if(i>=0)nu[i]++}});appMsgs.forEach(x=>{const i=idx(x.timestamp);if(i>=0)am[i]++});
+  const pl={android:0,ios:0,desktop:0};U.forEach(u=>pl[u.platform]=(pl[u.platform]||0)+1);const sB=bin(U.map(u=>u.sessions||0),[1,3,7,15,30]),sL=['1','2–3','4–7','8–15','16–30','30+'];
+  const rows=U.slice().sort((a,b)=>(b.lastSeen||'')>(a.lastSeen||'')?1:-1).slice(0,12);
+  $('appBody').innerHTML=`<div class="grid g4 mb">${kpi('App users',U.length,'a','ever opened the chat app',nu)}${kpi('Active now (24h)',act(24),'b','opened in last day')}${kpi('Active 7 days',act(168),'f','weekly users')}${kpi('Installed',inst,'e',U.length?Math.round(inst/U.length*100)+'% of users':'—')}${kpi('Total sessions',ses,'c',U.length?(ses/U.length).toFixed(1)+' per user':'—')}${kpi('Messages via app',appMsgs.length,'a','last '+days+' days',am)}</div>
+  <div class="grid g2 mb"><div class="glass"><h4>New app users per day <em>last 14 days</em></h4>${SV.bars(nu,lab,'#22d3ee',190,2)}</div><div class="glass"><h4>Messages sent from the app <em>last 14 days</em></h4>${SV.area(lab,[{name:'App messages',vals:am,color:'#a78bfa'}],190)}</div></div>
+  <div class="grid g3 mb"><div class="glass"><h4>Devices <em>donut</em></h4>${SV.donut([{label:'Android',value:pl.android||0,color:'#34d399'},{label:'iPhone / iPad',value:pl.ios||0,color:'#60a5fa'},{label:'Desktop',value:pl.desktop||0,color:'#fbbf24'}],{center:U.length,sub:'users'})}</div>
+   <div class="glass"><h4>Installed vs browser <em>pie</em></h4>${SV.donut([{label:'Installed app',value:inst,color:'#22d3ee'},{label:'In browser',value:Math.max(0,U.length-inst),color:'#8b90b8'}],{pie:true})}</div>
+   <div class="glass"><h4>Sessions per user <em>histogram</em></h4>${SV.hist(sB,sL,'#f472b6',170)}</div></div>
+  <div class="glass"><h4>Recent app users <em>${U.length} total</em></h4><div style="overflow-x:auto"><table class="t"><tr><th>Student</th><th>Device</th><th>Sessions</th><th>Mode</th><th>Last seen</th></tr>${rows.map(u=>`<tr><td>${esc(u.name||u.id)}</td><td>${esc(u.platform||'—')}</td><td>${u.sessions||0}</td><td><span class="pill ${u.standalone?'on':''}">${u.standalone?'installed':'browser'}</span></td><td>${C.fmtAgo(u.lastSeen)}</td></tr>`).join('')||'<tr><td colspan=5 class="empty">No app users yet — they appear once students open the new chat app.</td></tr>'}</table></div></div>`}
+/* ───── settings ───── */
+function paintSettings(){$('tgSound').classList.toggle('on',LS.getItem('chatSound')!=='0');$('pinIn').value=LS.getItem('adminChatPin')||'';const p='Notification' in window?Notification.permission:'unsupported';$('ntSt').textContent=p==='granted'?'Enabled ✓':p==='denied'?'Blocked in browser settings':p==='unsupported'?'Not supported':'Alert even when this tab is in the background';$('ntBtn').style.display=p==='default'?'':'none';$('conSt').textContent=C.demo?'Demo mode (no Firebase)':'Live · Firestore · project my-website-10ff5'}
+$('tgSound').onclick=()=>{LS.setItem('chatSound',LS.getItem('chatSound')==='0'?'1':'0');paintSettings()};$('ntBtn').onclick=async()=>{try{await Notification.requestPermission()}catch(e){}paintSettings()};
+$('pinSave').onclick=()=>{const v=$('pinIn').value.trim();v?LS.setItem('adminChatPin',v):LS.removeItem('adminChatPin');sessionStorage.setItem('acUnlock','1');alert(v?'PIN saved':'PIN removed')};
+setInterval(()=>{lastHtml='';paintList()},30000);
+const pm=/[?&]page=(\w+)/.exec(location.search);if(pm){go(pm[1]);if(pm[1]==='inbox')setTimeout(()=>{if(threads[0])openThread(threads[0].id)},800)}
+})();
+
+</script>
+</body>
+</html>
